@@ -1,4 +1,3 @@
-
 import math
 import time
 
@@ -11,6 +10,10 @@ from sklearn.metrics import f1_score
 
 from configs import config
 from src.environment.state import build_states
+from src.environment.reward import (
+    redundancy_fn,
+    reward_components
+)
 
 
 class FeatureAugmentationEnv(gym.Env):
@@ -226,7 +229,9 @@ class FeatureAugmentationEnv(gym.Env):
 
             "augmentation": "core_test_ros",
 
-            "reward": "performance_delta",
+            "reward": getattr(
+                config, "REWARD_MODE", "final"
+            ),
 
             "xai": "not_integrated"
 
@@ -653,7 +658,13 @@ class FeatureAugmentationEnv(gym.Env):
                 termination_reason,
 
             "component_status":
-                self.component_status.copy()
+                self.component_status.copy(),
+
+            "redundancy_score":
+                float(self.redundancy_score),
+
+            "reward_components":
+                dict(self.reward_components)
 
         }
 
@@ -701,6 +712,18 @@ class FeatureAugmentationEnv(gym.Env):
         self.best_f1 = self.current_f1
 
         self.improvement_reference_f1 = self.current_f1
+
+        self.redundancy_score = 0.0
+
+        self.reward_components = {
+            "reward": 0.0,
+            "f1_delta": 0.0,
+            "feature_penalty": 0.0,
+            "sample_penalty": 0.0,
+            "redundancy_penalty": 0.0,
+            "time_penalty": 0.0,
+            "redundancy_score": 0.0
+        }
 
         states = self._get_states()
 
@@ -834,10 +857,59 @@ class FeatureAugmentationEnv(gym.Env):
     def _calculate_reward(self):
 
         # Final reward integration: Member 5
+        # (src/environment/reward.py, spec Section 5)
 
-        return float(
-            self.current_f1 - self.previous_f1
+        n_original = len(self.X_train_original)
+
+        if getattr(config, "REWARD_MODE", "final") == "performance_delta":
+
+            # Core-test mode only: F1 improvement, no penalties
+
+            self.redundancy_score = 0.0
+
+            delta = float(self.current_f1 - self.previous_f1)
+
+            self.reward_components = {
+                "reward": delta,
+                "f1_delta": delta,
+                "feature_penalty": 0.0,
+                "sample_penalty": 0.0,
+                "redundancy_penalty": 0.0,
+                "time_penalty": 0.0,
+                "redundancy_score": 0.0
+            }
+
+            return delta
+
+        self.redundancy_score = redundancy_fn(
+
+            self.X_train_original,
+
+            self.X_train[n_original:]
+
         )
+
+        self.reward_components = reward_components(
+
+            previous_f1=self.previous_f1,
+
+            current_f1=self.current_f1,
+
+            selected_features=int(self.feature_mask.sum()),
+
+            total_features=self.n_features,
+
+            synthetic_count=self.total_synthetic_samples,
+
+            total_budget=self.initial_budget,
+
+            redundancy_score=self.redundancy_score,
+
+            training_time=self.training_time
+
+        )
+
+        return float(self.reward_components["reward"])
 
     # 29. Environment step
 

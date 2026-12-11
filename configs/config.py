@@ -52,3 +52,28 @@ LIGHT_N_ESTIMATORS = 10
 LIGHT_MAX_STEPS = 5
 
 LIGHT_PATIENCE = 3
+
+# 7. Reward Configuration (Member 5, see src/environment/reward.py)
+#
+# reward = delta Macro-F1
+#          - feature    * selected_features / total_features
+#          - sample     * synthetic_count / initial_budget
+#          - redundancy * redundancy_score
+#          - time       * min(training_time / REWARD_TIME_SCALE, 1)
+#
+# "final": full reward (experiments)
+# "performance_delta": delta Macro-F1 only (core tests)
+
+REWARD_MODE = "final"
+
+# Per-step weights; summed over a 20-step episode the penalties stay
+# small compared with the F1 improvement (see reward.py docstring).
+
+REWARD_WEIGHTS = {
+    "feature": 0.001,
+    "sample": 0.001,
+    "redundancy": 0.001,
+    "time": 0.0
+}
+
+REWARD_TIME_SCALE = 1.0
