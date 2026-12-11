@@ -1,0 +1,62 @@
+{
+  "dataset": "diabetes",
+  "seed": 44,
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "preprocessing": [
+    "zeros-as-missing (Pima only)",
+    "duplicate removal",
+    "median imputation fitted on train",
+    "standard scaling fitted on train"
+  ],
+  "feature_names": [
+    "preg",
+    "plas",
+    "pres",
+    "skin",
+    "insu",
+    "mass",
+    "pedi",
+    "age"
+  ],
+  "shapes": {
+    "X_train": [
+      537,
+      8
+    ],
+    "y_train": [
+      537
+    ],
+    "X_val": [
+      115,
+      8
+    ],
+    "y_val": [
+      115
+    ],
+    "X_test": [
+      116,
+      8
+    ],
+    "y_test": [
+      116
+    ]
+  },
+  "class_counts": {
+    "train": {
+      "0": 350,
+      "1": 187
+    },
+    "val": {
+      "0": 75,
+      "1": 40
+    },
+    "test": {
+      "0": 75,
+      "1": 41
+    }
+  }
+}

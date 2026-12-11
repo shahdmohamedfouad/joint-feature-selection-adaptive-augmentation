@@ -1,0 +1,553 @@
+"""
+Data pipeline (Member 5).
+
+Implements the Data Contract in docs/spec.md, Section 1:
+
+    load_dataset(name, seed) -> dict
+        X_train, y_train, X_val, y_val, X_test, y_test, feature_names
+
+- Stratified 70/15/15 train/validation/test split.
+- Imputation and scaling are fitted on training data only.
+- X arrays are finite float matrices (N, F) in the original feature order.
+- y arrays are 1-D integer labels 0..C-1, all classes present in every split.
+
+Also provides:
+    dataset_summary(name, seed)  class-imbalance analysis
+    save_processed(name, seed)   write splits to data/processed/
+    load_processed(name, seed)   read saved splits (same dict format)
+    export_wdbc_csv()            write data/raw/wdbc.csv with a header
+
+Run `python -m src.utils.data_loader` to print the report and save
+processed splits for seeds 42, 43 and 44.
+"""
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder, StandardScaler
+
+
+# Project root directory
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+DATA_DIR = PROJECT_ROOT / "data" / "raw"
+
+TRAIN_SIZE = 0.70
+VAL_SIZE = 0.15
+TEST_SIZE = 0.15
+
+DATASET_ALIASES = {
+    "wdbc": "wdbc",
+    "breast_cancer": "wdbc",
+    "wisconsin": "wdbc",
+    "diabetes": "diabetes",
+    "pima": "diabetes",
+    "pima_diabetes": "diabetes",
+}
+
+# WDBC: 10 base measurements, each reported as mean, standard error
+# and worst value (see wdbc.names). Column order in wdbc.data is
+# 10 x mean, then 10 x se, then 10 x worst.
+_WDBC_BASE = [
+    "radius", "texture", "perimeter", "area", "smoothness",
+    "compactness", "concavity", "concave_points", "symmetry",
+    "fractal_dimension",
+]
+
+WDBC_FEATURES = (
+    [f"{b}_mean" for b in _WDBC_BASE]
+    + [f"{b}_se" for b in _WDBC_BASE]
+    + [f"{b}_worst" for b in _WDBC_BASE]
+)
+
+# Pima: zero is physiologically impossible in these columns and
+# encodes a missing measurement. Two common column-name variants.
+_PIMA_ZERO_AS_MISSING = [
+    ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI"],  # Kaggle
+    ["plas", "pres", "skin", "insu", "mass"],                         # OpenML
+]
+
+_PIMA_TARGET_COLUMNS = ["Outcome", "class"]
+
+
+def _log(verbose, message=""):
+    if verbose:
+        print(message)
+
+
+def _resolve_name(name):
+    key = str(name).lower().strip()
+
+    if key not in DATASET_ALIASES:
+        raise ValueError(
+            f"Unknown dataset: {name}. "
+            "Supported datasets: wdbc, diabetes."
+        )
+
+    return DATASET_ALIASES[key]
+
+
+def _get_data_directory():
+    """Return the directory containing the raw datasets."""
+
+    if not DATA_DIR.exists():
+        raise FileNotFoundError(
+            f"Dataset directory not found: {DATA_DIR}"
+        )
+
+    return DATA_DIR
+
+
+# ---------------------------------------------------------------
+# Raw loaders
+# ---------------------------------------------------------------
+
+def _load_wdbc(data_dir):
+    """Load Wisconsin Diagnostic Breast Cancer (B=0, M=1)."""
+
+    file_path = data_dir / "wdbc.data"
+
+    if not file_path.exists():
+        raise FileNotFoundError(f"File not found: {file_path}")
+
+    columns = ["ID", "Diagnosis"] + WDBC_FEATURES
+
+    df = pd.read_csv(file_path, header=None, names=columns)
+
+    # ID is an identifier, not a predictive feature
+    df = df.drop(columns=["ID"])
+
+    X = df.drop(columns=["Diagnosis"])
+
+    y = df["Diagnosis"].astype(str).str.strip().map({"B": 0, "M": 1})
+
+    if y.isna().any():
+        raise ValueError(
+            "WDBC Diagnosis column contains values other than B/M."
+        )
+
+    return X, y, 0
+
+
+def _load_diabetes(data_dir):
+    """Load Pima Indians Diabetes; zeros in medical columns -> NaN."""
+
+    file_path = data_dir / "diabetes.csv"
+
+    if not file_path.exists():
+        raise FileNotFoundError(f"File not found: {file_path}")
+
+    df = pd.read_csv(file_path)
+
+    target = next(
+        (c for c in _PIMA_TARGET_COLUMNS if c in df.columns), None
+    )
+
+    if target is None:
+        raise ValueError(
+            "Diabetes dataset must contain an 'Outcome' or 'class' "
+            f"column. Found: {df.columns.tolist()}"
+        )
+
+    X = df.drop(columns=[target])
+    y = df[target]
+
+    # OpenML stores the label as text
+    if y.dtype == object:
+        y = y.astype(str).str.strip().map(
+            {"tested_negative": 0, "tested_positive": 1,
+             "0": 0, "1": 1}
+        )
+
+    zero_as_missing = next(
+        (cols for cols in _PIMA_ZERO_AS_MISSING
+         if all(c in X.columns for c in cols)),
+        None
+    )
+
+    if zero_as_missing is None:
+        raise ValueError(
+            "Unrecognized Pima column names; cannot locate the "
+            f"zero-as-missing columns. Found: {X.columns.tolist()}"
+        )
+
+    n_zero_missing = 0
+
+    for column in zero_as_missing:
+        n_zero_missing += int((X[column] == 0).sum())
+        X[column] = X[column].replace(0, np.nan)
+
+    return X, y, n_zero_missing
+
+
+_LOADERS = {
+    "wdbc": _load_wdbc,
+    "diabetes": _load_diabetes,
+}
+
+
+# ---------------------------------------------------------------
+# Cleaning helpers
+# ---------------------------------------------------------------
+
+def _prepare_labels(y):
+    """Encode target labels as integers 0..C-1 (ascending order)."""
+
+    if pd.isna(y).any():
+        raise ValueError("Target column contains missing values.")
+
+    encoder = LabelEncoder()
+    y_encoded = encoder.fit_transform(y).astype(np.int64)
+
+    if len(np.unique(y_encoded)) < 2:
+        raise ValueError("Dataset must contain at least two classes.")
+
+    return y_encoded
+
+
+def _clean(X, y, verbose):
+    """Coerce to numeric, drop missing targets and duplicate rows."""
+
+    X = X.apply(pd.to_numeric, errors="coerce")
+    X = X.replace([np.inf, -np.inf], np.nan)
+
+    # Remove rows with missing target
+    valid_target = y.notna()
+    X = X.loc[valid_target].reset_index(drop=True)
+    y = y.loc[valid_target].reset_index(drop=True)
+
+    # Drop features that are entirely missing
+    empty_cols = X.columns[X.isna().all()].tolist()
+    if empty_cols:
+        _log(verbose, f"Dropping all-missing features: {empty_cols}")
+        X = X.drop(columns=empty_cols)
+
+    # Exact duplicate rows (features + target)
+    combined = X.copy()
+    combined["_target"] = y.to_numpy()
+
+    duplicated = combined.duplicated()
+    duplicate_count = int(duplicated.sum())
+
+    if duplicate_count > 0:
+        combined = combined.loc[~duplicated].reset_index(drop=True)
+
+    y = combined.pop("_target")
+    X = combined
+
+    # Same features but different labels: report only
+    conflicting = int(X.duplicated(keep=False).sum())
+
+    return X, y, duplicate_count, conflicting
+
+
+def _split(X, y, seed):
+    """Stratified 70/15/15 split."""
+
+    X_train, X_temp, y_train, y_temp = train_test_split(
+        X, y,
+        test_size=VAL_SIZE + TEST_SIZE,
+        random_state=seed,
+        stratify=y,
+    )
+
+    X_val, X_test, y_val, y_test = train_test_split(
+        X_temp, y_temp,
+        test_size=TEST_SIZE / (VAL_SIZE + TEST_SIZE),
+        random_state=seed,
+        stratify=y_temp,
+    )
+
+    return X_train, X_val, X_test, y_train, y_val, y_test
+
+
+# ---------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------
+
+def load_dataset(name, seed=42, verbose=False):
+    """
+    Load, clean, preprocess and split a dataset.
+
+    Args:
+        name:    "wdbc" / "breast_cancer" or "diabetes" / "pima".
+        seed:    Random seed for the stratified split.
+        verbose: Print a preprocessing report.
+
+    Returns:
+        dict with X_train, y_train, X_val, y_val, X_test, y_test,
+        feature_names.
+    """
+
+    dataset_name = _resolve_name(name)
+    data_dir = _get_data_directory()
+
+    # 1. Load raw data
+    X, y, n_zero_missing = _LOADERS[dataset_name](data_dir)
+    n_raw = len(X)
+
+    # 2. Clean
+    X, y, duplicate_count, conflicting = _clean(X, y, verbose)
+
+    # 3. Encode labels
+    y = _prepare_labels(y)
+
+    feature_names = X.columns.tolist()
+    X = X.to_numpy(dtype=float)
+
+    # 4. Check class distribution
+    classes, class_counts = np.unique(y, return_counts=True)
+
+    # Each class needs enough samples to appear in all three splits
+    if np.min(class_counts) < 7:
+        raise ValueError(
+            "Each class needs at least 7 samples for a stratified "
+            "70/15/15 split."
+        )
+
+    # 5. Stratified split (before any fitting)
+    X_train, X_val, X_test, y_train, y_val, y_test = _split(X, y, seed)
+
+    # 6. Imputation: fit on training data only
+    imputer = SimpleImputer(strategy="median", keep_empty_features=True)
+
+    X_train = imputer.fit_transform(X_train)
+    X_val = imputer.transform(X_val)
+    X_test = imputer.transform(X_test)
+
+    # 7. Scaling: fit on training data only
+    scaler = StandardScaler()
+
+    X_train = scaler.fit_transform(X_train)
+    X_val = scaler.transform(X_val)
+    X_test = scaler.transform(X_test)
+
+    # 8. Final validation against the data contract
+    n_features = len(feature_names)
+
+    for split_name, split_X, split_y in [
+        ("Train", X_train, y_train),
+        ("Validation", X_val, y_val),
+        ("Test", X_test, y_test),
+    ]:
+        if split_X.ndim != 2 or split_X.shape[1] != n_features:
+            raise ValueError(
+                f"{split_name} has shape {split_X.shape}; "
+                f"expected (N, {n_features})."
+            )
+
+        if not np.isfinite(split_X).all():
+            raise ValueError(
+                f"{split_name} contains invalid feature values."
+            )
+
+        if len(np.unique(split_y)) != len(classes):
+            raise ValueError(
+                f"{split_name} does not contain all target classes."
+            )
+
+    # 9. Report
+    _log(verbose, f"\nDataset: {dataset_name}")
+    _log(verbose, f"Raw samples: {n_raw}")
+    _log(verbose, f"Zeros treated as missing: {n_zero_missing}")
+    _log(verbose, f"Missing values before imputation: {int(np.isnan(X).sum())}")
+    _log(verbose, f"Duplicate rows removed: {duplicate_count}")
+    _log(verbose, f"Rows with conflicting labels: {conflicting}")
+    _log(verbose, f"Samples after cleaning: {len(X)}")
+    _log(verbose, f"Features: {n_features}")
+    _log(verbose, "Class distribution: "
+         f"{dict(zip(classes.tolist(), class_counts.tolist()))}")
+    _log(verbose, "\nSplit results:")
+    _log(verbose, f"Train:      {X_train.shape}")
+    _log(verbose, f"Validation: {X_val.shape}")
+    _log(verbose, f"Test:       {X_test.shape}")
+
+    return {
+        "X_train": X_train,
+        "y_train": np.asarray(y_train, dtype=np.int64),
+        "X_val": X_val,
+        "y_val": np.asarray(y_val, dtype=np.int64),
+        "X_test": X_test,
+        "y_test": np.asarray(y_test, dtype=np.int64),
+        "feature_names": feature_names,
+    }
+
+
+def dataset_summary(name, seed=42):
+    """
+    Class-imbalance analysis for a dataset.
+
+    Returns a pandas DataFrame with one row per split (all, train,
+    val, test): sample count, per-class counts, minority share and
+    imbalance ratio (majority count / minority count).
+    """
+
+    data = load_dataset(name, seed=seed)
+
+    y_all = np.concatenate(
+        [data["y_train"], data["y_val"], data["y_test"]]
+    )
+
+    classes = np.unique(y_all)
+
+    rows = []
+
+    for split_name, y in [
+        ("all", y_all),
+        ("train", data["y_train"]),
+        ("val", data["y_val"]),
+        ("test", data["y_test"]),
+    ]:
+        counts = np.array([(y == c).sum() for c in classes])
+
+        row = {"split": split_name, "samples": int(len(y))}
+
+        for c, n in zip(classes, counts):
+            row[f"class_{c}"] = int(n)
+
+        row["minority_share"] = round(float(counts.min() / len(y)), 4)
+        row["imbalance_ratio"] = round(
+            float(counts.max() / counts.min()), 3
+        )
+
+        rows.append(row)
+
+    summary = pd.DataFrame(rows)
+    summary.insert(0, "dataset", _resolve_name(name))
+    summary["features"] = len(data["feature_names"])
+
+    return summary
+
+
+# ---------------------------------------------------------------
+# Processed splits on disk (shared by the whole team)
+# ---------------------------------------------------------------
+
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+
+SPLIT_KEYS = ["X_train", "y_train", "X_val", "y_val", "X_test", "y_test"]
+
+
+def _processed_path(name, seed):
+    return PROCESSED_DIR / f"{_resolve_name(name)}_seed{seed}"
+
+
+def save_processed(name, seed=42, export_csv=True):
+    """
+    Save the processed splits of one dataset/seed under data/processed/.
+
+    Writes:
+        <dataset>_seed<seed>.npz        arrays used by the code
+        <dataset>_seed<seed>.json       feature names, shapes, class counts
+        <dataset>_seed<seed>/{train,val,test}.csv   (optional, for viewing)
+    """
+
+    data = load_dataset(name, seed=seed)
+    base = _processed_path(name, seed)
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+    np.savez_compressed(
+        base.with_suffix(".npz"),
+        feature_names=np.array(data["feature_names"]),
+        **{k: data[k] for k in SPLIT_KEYS},
+    )
+
+    metadata = {
+        "dataset": _resolve_name(name),
+        "seed": seed,
+        "split": {"train": TRAIN_SIZE, "val": VAL_SIZE, "test": TEST_SIZE},
+        "preprocessing": [
+            "zeros-as-missing (Pima only)",
+            "duplicate removal",
+            "median imputation fitted on train",
+            "standard scaling fitted on train",
+        ],
+        "feature_names": data["feature_names"],
+        "shapes": {k: list(data[k].shape) for k in SPLIT_KEYS},
+        "class_counts": {
+            split: {
+                str(c): int(n)
+                for c, n in zip(*np.unique(data[f"y_{split}"],
+                                           return_counts=True))
+            }
+            for split in ["train", "val", "test"]
+        },
+    }
+
+    with open(base.with_suffix(".json"), "w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=2)
+
+    if export_csv:
+        base.mkdir(exist_ok=True)
+        for split in ["train", "val", "test"]:
+            df = pd.DataFrame(data[f"X_{split}"],
+                              columns=data["feature_names"])
+            df["label"] = data[f"y_{split}"]
+            df.to_csv(base / f"{split}.csv", index=False)
+
+    return base.with_suffix(".npz")
+
+
+def load_processed(name, seed=42):
+    """
+    Load saved splits; same dict format as load_dataset().
+    Falls back to load_dataset() if the file does not exist yet.
+    """
+
+    path = _processed_path(name, seed).with_suffix(".npz")
+
+    if not path.exists():
+        return load_dataset(name, seed=seed)
+
+    with np.load(path, allow_pickle=False) as npz:
+        data = {k: npz[k] for k in SPLIT_KEYS}
+        data["feature_names"] = npz["feature_names"].tolist()
+
+    return data
+
+
+def export_wdbc_csv():
+    """
+    Write data/raw/wdbc.csv: the raw WDBC data with a header row.
+
+    Original (unscaled) values, columns: id, diagnosis (B/M),
+    label (0=benign, 1=malignant), then the 30 named features.
+    For viewing and sharing only; load_dataset() reads wdbc.data.
+    """
+
+    data_dir = _get_data_directory()
+    file_path = data_dir / "wdbc.data"
+
+    if not file_path.exists():
+        raise FileNotFoundError(f"File not found: {file_path}")
+
+    df = pd.read_csv(
+        file_path, header=None, names=["id", "diagnosis"] + WDBC_FEATURES
+    )
+    df.insert(2, "label", df["diagnosis"].map({"B": 0, "M": 1}))
+
+    out_path = data_dir / "wdbc.csv"
+    df.to_csv(out_path, index=False)
+
+    return out_path
+
+
+if __name__ == "__main__":
+    csv_path = export_wdbc_csv()
+    print(f"Saved: {csv_path.relative_to(PROJECT_ROOT)}")
+
+    for dataset in ["wdbc", "diabetes"]:
+        load_dataset(dataset, seed=42, verbose=True)
+        print()
+        print(dataset_summary(dataset).to_string(index=False))
+
+        for experiment_seed in [42, 43, 44]:
+            path = save_processed(dataset, seed=experiment_seed)
+            print(f"Saved: {path.relative_to(PROJECT_ROOT)}")
+
+        print("-" * 60)
