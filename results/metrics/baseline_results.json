@@ -1,0 +1,376 @@
+{
+    "evaluation_split": "validation",
+    "seeds": [
+        42,
+        43,
+        44
+    ],
+    "datasets": [
+        "wdbc",
+        "diabetes"
+    ],
+    "summary": [
+        {
+            "dataset": "wdbc",
+            "model": "random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.9399343558855676,
+            "macro_f1_std": 0.022475989103326453,
+            "balanced_accuracy_mean": 0.9312106918238993,
+            "balanced_accuracy_std": 0.02590018079731587,
+            "g_mean_mean": 0.9291086520411493,
+            "g_mean_std": 0.027401156802268328,
+            "auc_pr_mean": 0.9789023674314233,
+            "auc_pr_std": 0.009946578187994102,
+            "execution_time_mean": 0.22150450005816916,
+            "execution_time_std": 0.03274398399771124
+        },
+        {
+            "dataset": "wdbc",
+            "model": "class_weighted_random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.9353256100436248,
+            "macro_f1_std": 0.0288346765428878,
+            "balanced_accuracy_mean": 0.926002358490566,
+            "balanced_accuracy_std": 0.03291428997117204,
+            "g_mean_mean": 0.9233291784741876,
+            "g_mean_std": 0.035168353442294964,
+            "auc_pr_mean": 0.9826220003740956,
+            "auc_pr_std": 0.004376338513968757,
+            "execution_time_mean": 0.2249422000410656,
+            "execution_time_std": 0.014580017944024677
+        },
+        {
+            "dataset": "wdbc",
+            "model": "random_oversampling_random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.9353973273951176,
+            "macro_f1_std": 0.028789200938429273,
+            "balanced_accuracy_mean": 0.926002358490566,
+            "balanced_accuracy_std": 0.031919594419279544,
+            "g_mean_mean": 0.9234749633095533,
+            "g_mean_std": 0.03411917241937142,
+            "auc_pr_mean": 0.9803399497407347,
+            "auc_pr_std": 0.007931687434838816,
+            "execution_time_mean": 0.19005083331527808,
+            "execution_time_std": 0.005140214859316748
+        },
+        {
+            "dataset": "wdbc",
+            "model": "feature_selection_random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.9263126293931969,
+            "macro_f1_std": 0.03187992564019717,
+            "balanced_accuracy_mean": 0.9155856918238993,
+            "balanced_accuracy_std": 0.03545942830313571,
+            "g_mean_mean": 0.9120596001140004,
+            "g_mean_std": 0.03847881460262395,
+            "auc_pr_mean": 0.9813193768708851,
+            "auc_pr_std": 0.006499702324185406,
+            "execution_time_mean": 0.24199850011306503,
+            "execution_time_std": 0.006454495766449275
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.7398548389628248,
+            "macro_f1_std": 0.009737532324574125,
+            "balanced_accuracy_mean": 0.735,
+            "balanced_accuracy_std": 0.015456030825826136,
+            "g_mean_mean": 0.7236784301077336,
+            "g_mean_std": 0.022621936677225386,
+            "auc_pr_mean": 0.69588029731382,
+            "auc_pr_std": 0.01923028746133917,
+            "execution_time_mean": 0.19792189992343387,
+            "execution_time_std": 0.027559650970156682
+        },
+        {
+            "dataset": "diabetes",
+            "model": "class_weighted_random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.7360889347928081,
+            "macro_f1_std": 0.018727727010196763,
+            "balanced_accuracy_mean": 0.7291666666666666,
+            "balanced_accuracy_std": 0.02014990120369123,
+            "g_mean_mean": 0.7140049510359662,
+            "g_mean_std": 0.02938701350586813,
+            "auc_pr_mean": 0.7175131390733283,
+            "auc_pr_std": 0.009000578578098033,
+            "execution_time_mean": 0.21210726660986742,
+            "execution_time_std": 0.009322299907478973
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_oversampling_random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.7442656077064159,
+            "macro_f1_std": 0.014463531385870518,
+            "balanced_accuracy_mean": 0.7480555555555556,
+            "balanced_accuracy_std": 0.010999438818457384,
+            "g_mean_mean": 0.744436988239173,
+            "g_mean_std": 0.012120390865094807,
+            "auc_pr_mean": 0.7219199705429195,
+            "auc_pr_std": 0.015825266580447455,
+            "execution_time_mean": 0.2080810000964751,
+            "execution_time_std": 0.034370268212454466
+        },
+        {
+            "dataset": "diabetes",
+            "model": "feature_selection_random_forest",
+            "num_seeds": 3,
+            "macro_f1_mean": 0.7288006516200082,
+            "macro_f1_std": 0.022370942709649844,
+            "balanced_accuracy_mean": 0.7224999999999998,
+            "balanced_accuracy_std": 0.021158572380602293,
+            "g_mean_mean": 0.7096476850927079,
+            "g_mean_std": 0.022611372220008363,
+            "auc_pr_mean": 0.7077939857345448,
+            "auc_pr_std": 0.021288702819607864,
+            "execution_time_mean": 0.21845763339661062,
+            "execution_time_std": 0.025620765491768838
+        }
+    ],
+    "individual_runs": [
+        {
+            "dataset": "wdbc",
+            "model": "random_forest",
+            "seed": 42,
+            "macro_f1": 0.9484848484848485,
+            "balanced_accuracy": 0.9375,
+            "g_mean": 0.9354143466934853,
+            "auc_pr": 0.9886824324324324,
+            "execution_time": 0.23002539994195104
+        },
+        {
+            "dataset": "wdbc",
+            "model": "random_forest",
+            "seed": 43,
+            "macro_f1": 0.9621717846016911,
+            "balanced_accuracy": 0.9593160377358491,
+            "g_mean": 0.9590679437634838,
+            "auc_pr": 0.9827681543047326,
+            "execution_time": 0.17782580014318228
+        },
+        {
+            "dataset": "wdbc",
+            "model": "random_forest",
+            "seed": 44,
+            "macro_f1": 0.9091464345701634,
+            "balanced_accuracy": 0.8968160377358491,
+            "g_mean": 0.8928436656664787,
+            "auc_pr": 0.9652565155571053,
+            "execution_time": 0.2566623000893742
+        },
+        {
+            "dataset": "wdbc",
+            "model": "class_weighted_random_forest",
+            "seed": 42,
+            "macro_f1": 0.9484848484848485,
+            "balanced_accuracy": 0.9375,
+            "g_mean": 0.9354143466934853,
+            "auc_pr": 0.9887999661246613,
+            "execution_time": 0.2204983001574874
+        },
+        {
+            "dataset": "wdbc",
+            "model": "class_weighted_random_forest",
+            "seed": 43,
+            "macro_f1": 0.9621717846016911,
+            "balanced_accuracy": 0.9593160377358491,
+            "g_mean": 0.9590679437634838,
+            "auc_pr": 0.9798540510981417,
+            "execution_time": 0.2097269999794662
+        },
+        {
+            "dataset": "wdbc",
+            "model": "class_weighted_random_forest",
+            "seed": 44,
+            "macro_f1": 0.895320197044335,
+            "balanced_accuracy": 0.8811910377358491,
+            "g_mean": 0.8755052449655937,
+            "auc_pr": 0.9792119838994839,
+            "execution_time": 0.24460129998624325
+        },
+        {
+            "dataset": "wdbc",
+            "model": "random_oversampling_random_forest",
+            "seed": 42,
+            "macro_f1": 0.9616483681756656,
+            "balanced_accuracy": 0.953125,
+            "g_mean": 0.9519716382329886,
+            "auc_pr": 0.99115561688631,
+            "execution_time": 0.19480909989215434
+        },
+        {
+            "dataset": "wdbc",
+            "model": "random_oversampling_random_forest",
+            "seed": 43,
+            "macro_f1": 0.9492234169653524,
+            "balanced_accuracy": 0.9436910377358491,
+            "g_mean": 0.9429480067300776,
+            "auc_pr": 0.9723565567155055,
+            "execution_time": 0.1924310999456793
+        },
+        {
+            "dataset": "wdbc",
+            "model": "random_oversampling_random_forest",
+            "seed": 44,
+            "macro_f1": 0.895320197044335,
+            "balanced_accuracy": 0.8811910377358491,
+            "g_mean": 0.8755052449655937,
+            "auc_pr": 0.9775076756203884,
+            "execution_time": 0.18291230010800064
+        },
+        {
+            "dataset": "wdbc",
+            "model": "feature_selection_random_forest",
+            "seed": 42,
+            "macro_f1": 0.9484848484848485,
+            "balanced_accuracy": 0.9375,
+            "g_mean": 0.9354143466934853,
+            "auc_pr": 0.9903553115325077,
+            "execution_time": 0.24008410004898906
+        },
+        {
+            "dataset": "wdbc",
+            "model": "feature_selection_random_forest",
+            "seed": 43,
+            "macro_f1": 0.9492234169653524,
+            "balanced_accuracy": 0.9436910377358491,
+            "g_mean": 0.9429480067300776,
+            "auc_pr": 0.9753408928343503,
+            "execution_time": 0.2506850000936538
+        },
+        {
+            "dataset": "wdbc",
+            "model": "feature_selection_random_forest",
+            "seed": 44,
+            "macro_f1": 0.8812296227293899,
+            "balanced_accuracy": 0.8655660377358491,
+            "g_mean": 0.8578164469184382,
+            "auc_pr": 0.9782619262457972,
+            "execution_time": 0.23522640019655228
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_forest",
+            "seed": 42,
+            "macro_f1": 0.7329032258064516,
+            "balanced_accuracy": 0.7266666666666667,
+            "g_mean": 0.7155417527999327,
+            "auc_pr": 0.6957755044681542,
+            "execution_time": 0.20267739985138178
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_forest",
+            "seed": 43,
+            "macro_f1": 0.7536255767963085,
+            "balanced_accuracy": 0.7566666666666666,
+            "g_mean": 0.7545418035691153,
+            "auc_pr": 0.7194847148306743,
+            "execution_time": 0.1620427998714149
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_forest",
+            "seed": 44,
+            "macro_f1": 0.7330357142857142,
+            "balanced_accuracy": 0.7216666666666667,
+            "g_mean": 0.7009517339541528,
+            "auc_pr": 0.6723806726426315,
+            "execution_time": 0.2290455000475049
+        },
+        {
+            "dataset": "diabetes",
+            "model": "class_weighted_random_forest",
+            "seed": 42,
+            "macro_f1": 0.7609147609147608,
+            "balanced_accuracy": 0.7525,
+            "g_mean": 0.7416198487095663,
+            "auc_pr": 0.7129968176173156,
+            "execution_time": 0.210919399978593
+        },
+        {
+            "dataset": "diabetes",
+            "model": "class_weighted_random_forest",
+            "seed": 43,
+            "macro_f1": 0.7316666666666667,
+            "balanced_accuracy": 0.7316666666666667,
+            "g_mean": 0.727094675174194,
+            "auc_pr": 0.7300774995126853,
+            "execution_time": 0.20133019983768463
+        },
+        {
+            "dataset": "diabetes",
+            "model": "class_weighted_random_forest",
+            "seed": 44,
+            "macro_f1": 0.7156853767969966,
+            "balanced_accuracy": 0.7033333333333334,
+            "g_mean": 0.6733003292241385,
+            "auc_pr": 0.7094651000899839,
+            "execution_time": 0.22407220001332462
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_oversampling_random_forest",
+            "seed": 42,
+            "macro_f1": 0.7239116517285531,
+            "balanced_accuracy": 0.7358333333333333,
+            "g_mean": 0.735753581937141,
+            "auc_pr": 0.7172377616330315,
+            "execution_time": 0.16187790012918413
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_oversampling_random_forest",
+            "seed": 43,
+            "macro_f1": 0.7561969993476843,
+            "balanced_accuracy": 0.7625,
+            "g_mean": 0.7615773105863908,
+            "auc_pr": 0.705308073037581,
+            "execution_time": 0.24425650015473366
+        },
+        {
+            "dataset": "diabetes",
+            "model": "random_oversampling_random_forest",
+            "seed": 44,
+            "macro_f1": 0.7526881720430108,
+            "balanced_accuracy": 0.7458333333333333,
+            "g_mean": 0.7359800721939873,
+            "auc_pr": 0.7432140769581457,
+            "execution_time": 0.21810860000550747
+        },
+        {
+            "dataset": "diabetes",
+            "model": "feature_selection_random_forest",
+            "seed": 42,
+            "macro_f1": 0.6973941091588151,
+            "balanced_accuracy": 0.6941666666666666,
+            "g_mean": 0.6838615844355249,
+            "auc_pr": 0.6835445021394045,
+            "execution_time": 0.24778360011987388
+        },
+        {
+            "dataset": "diabetes",
+            "model": "feature_selection_random_forest",
+            "seed": 43,
+            "macro_f1": 0.7478070175438596,
+            "balanced_accuracy": 0.745,
+            "g_mean": 0.7389181280764466,
+            "auc_pr": 0.7353714040199968,
+            "execution_time": 0.2222235999070108
+        },
+        {
+            "dataset": "diabetes",
+            "model": "feature_selection_random_forest",
+            "seed": 44,
+            "macro_f1": 0.7412008281573499,
+            "balanced_accuracy": 0.7283333333333333,
+            "g_mean": 0.7061633427661526,
+            "auc_pr": 0.7044660510442329,
+            "execution_time": 0.18536570016294718
+        }
+    ]
+}
