@@ -1,0 +1,175 @@
+{
+  "run_id": "xai_demo_wdbc_seed42",
+  "steps": 9,
+  "final_macro_f1": 0.9238351254480286,
+  "selected_features": 25,
+  "synthetic_samples": 94,
+  "shap_cache": {
+    "computations": 10,
+    "hits": 0
+  },
+  "shap_comparison": {
+    "spearman_rank_correlation": 0.3503893214682981,
+    "top_k_overlap": 0.6,
+    "top_before": [
+      "area_worst",
+      "concave_points_mean",
+      "concave_points_worst",
+      "perimeter_worst",
+      "radius_worst"
+    ],
+    "top_after": [
+      "perimeter_worst",
+      "concave_points_mean",
+      "concave_points_worst",
+      "area_mean",
+      "radius_mean"
+    ],
+    "gained_importance": [
+      {
+        "feature": "perimeter_worst",
+        "delta": 0.1642335077527833
+      },
+      {
+        "feature": "area_mean",
+        "delta": 0.04662004228483906
+      },
+      {
+        "feature": "radius_mean",
+        "delta": 0.035119048311080134
+      },
+      {
+        "feature": "concave_points_mean",
+        "delta": 0.034700828231563216
+      },
+      {
+        "feature": "texture_mean",
+        "delta": 0.0285807046492041
+      }
+    ],
+    "lost_importance": [
+      {
+        "feature": "area_worst",
+        "delta": -0.1255151480933554
+      },
+      {
+        "feature": "radius_worst",
+        "delta": -0.0797778223359387
+      },
+      {
+        "feature": "concavity_worst",
+        "delta": -0.05539410417318462
+      },
+      {
+        "feature": "concavity_mean",
+        "delta": -0.045472261140698356
+      },
+      {
+        "feature": "texture_worst",
+        "delta": -0.02410469215844629
+      }
+    ]
+  },
+  "lime_misclassified": [
+    {
+      "explained_class": "1",
+      "predicted_class": "0",
+      "probabilities": [
+        0.64,
+        0.36
+      ],
+      "local_model_r2": 0.15365008248501255,
+      "weights": [
+        {
+          "rule": "-0.62 < perimeter_worst <= -0.05",
+          "weight": -0.11908044284261404
+        },
+        {
+          "rule": "texture_mean > 0.68",
+          "weight": 0.0679057426343354
+        },
+        {
+          "rule": "-0.09 < concave_points_mean <= 0.90",
+          "weight": 0.051300754287220945
+        },
+        {
+          "rule": "-0.28 < area_se <= 0.28",
+          "weight": 0.04472466939331785
+        },
+        {
+          "rule": "symmetry_worst <= -0.55",
+          "weight": -0.034440254711288365
+        }
+      ],
+      "validation_row": 2,
+      "true_class": "1"
+    },
+    {
+      "explained_class": "0",
+      "predicted_class": "1",
+      "probabilities": [
+        0.44,
+        0.56
+      ],
+      "local_model_r2": 0.15203167330404221,
+      "weights": [
+        {
+          "rule": "-0.05 < perimeter_worst <= 0.78",
+          "weight": -0.09909065916426522
+        },
+        {
+          "rule": "-0.65 < concave_points_worst <= 0.05",
+          "weight": 0.07913551629994262
+        },
+        {
+          "rule": "texture_mean <= -0.57",
+          "weight": 0.05338601396442999
+        },
+        {
+          "rule": "-0.15 < area_mean <= 0.69",
+          "weight": -0.05057252930211706
+        },
+        {
+          "rule": "-0.09 < concave_points_mean <= 0.90",
+          "weight": -0.036127088739872214
+        }
+      ],
+      "validation_row": 11,
+      "true_class": "0"
+    },
+    {
+      "explained_class": "1",
+      "predicted_class": "0",
+      "probabilities": [
+        0.58,
+        0.42
+      ],
+      "local_model_r2": 0.11732689154997389,
+      "weights": [
+        {
+          "rule": "-0.05 < perimeter_worst <= 0.78",
+          "weight": 0.09457867549933874
+        },
+        {
+          "rule": "-0.09 < concave_points_mean <= 0.90",
+          "weight": 0.06215264681685457
+        },
+        {
+          "rule": "texture_mean > 0.68",
+          "weight": 0.05123683942986781
+        },
+        {
+          "rule": "-0.59 < area_mean <= -0.15",
+          "weight": -0.04477122267359547
+        },
+        {
+          "rule": "0.05 < concave_points_worst <= 1.00",
+          "weight": 0.04258385200934575
+        }
+      ],
+      "validation_row": 26,
+      "true_class": "1"
+    }
+  ],
+  "decision_log": "logs/xai_demo_wdbc_seed42_decisions.jsonl"
+}

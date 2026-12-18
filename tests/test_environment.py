@@ -190,9 +190,12 @@ assert masks["augmentation_agent"].dtype == bool
 
 assert masks["feature_agent"].sum() == 31
 
+# Class 0 has budget 115, so all 4 methods x 3 amounts (actions 0-11)
+# are valid with the full toolbox; class 1 has zero budget (masked).
+
 assert np.array_equal(
     np.where(masks["augmentation_agent"])[0],
-    [6, 7, 8, 24]
+    list(range(12)) + [24]
 )
 
 assert masks["feature_agent"][-1]
@@ -661,9 +664,16 @@ print("Environment remained unchanged!")
 # 22. Unsupported method masking
 # =========================================
 
-print("\n--- Unsupported Method Masking ---")
+print("\n--- Masked Augmentation Action ---")
 
 env.reset(seed=42)
+
+# Action 12 = class 1 / SMOTE / 5%. Class 1 is the majority class with zero
+# budget, so the effective amount is 0 and the action is masked.
+# (Before the full toolbox this section used action 0, which was masked
+# only because SMOTE was not implemented yet.)
+
+assert not env._get_augmentation_action_mask()[12]
 
 try:
 
@@ -671,13 +681,13 @@ try:
 
         "feature_agent": 0,
 
-        "augmentation_agent": 0
+        "augmentation_agent": 12
 
     })
 
 except ValueError:
 
-    print("Unavailable method rejected!")
+    print("Masked action rejected!")
 
 else:
 
@@ -689,7 +699,7 @@ assert env.feature_mask.sum() == 30
 
 assert env.remaining_budget == 115
 
-print("Unsupported method masking passed!")
+print("Masked augmentation action passed!")
 
 
 # =========================================

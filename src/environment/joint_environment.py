@@ -9,11 +9,18 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score
 
 from configs import config
+from src.augmentation.sampler import (
+    SUPPORTED_METHODS,
+    augment,
+    can_augment
+)
 from src.environment.state import build_states
 from src.environment.reward import (
     redundancy_fn,
     reward_components
 )
+
+from src.xai.explanation_manager import XAIStateProvider
 
 
 class FeatureAugmentationEnv(gym.Env):
@@ -24,7 +31,9 @@ class FeatureAugmentationEnv(gym.Env):
         y_train,
         X_val,
         y_val,
-        light_mode=False
+        light_mode=False,
+        use_xai=True,
+        xai_refresh_interval=3
     ):
 
         super().__init__()
@@ -142,9 +151,13 @@ class FeatureAugmentationEnv(gym.Env):
 
             self.augmentation_amounts.append(amount)
 
-        # Available method for core development tests
+        # Methods offered to the agent: those named in the configuration
+        # that the augmentation toolbox implements.
 
-        self.available_augmentation_methods = ["ROS"]
+        self.available_augmentation_methods = [
+            method for method in self.augmentation_methods
+            if method in SUPPORTED_METHODS
+        ]
 
         # 7. Action space dimensions
 
@@ -227,15 +240,33 @@ class FeatureAugmentationEnv(gym.Env):
 
         self.component_status = {
 
-            "augmentation": "core_test_ros",
+            "augmentation": "full_toolbox",
 
             "reward": getattr(
                 config, "REWARD_MODE", "final"
             ),
 
-            "xai": "not_integrated"
+            "xai": "shap_weak_region" if use_xai else "disabled"
 
         }
+
+        # XAI state inputs (Member 6). use_xai=False gives zero XAI blocks,
+        # e.g. for component tests or the Phase 3 No-XAI-state ablation.
+
+        self.use_xai = bool(use_xai)
+
+        self.xai_provider = (
+            XAIStateProvider(
+                refresh_interval=xai_refresh_interval,
+                max_reference_rows=30 if light_mode else 100,
+                seed=self.random_seed
+            )
+            if self.use_xai else None
+        )
+
+        self.last_shap_scores = None
+
+        self.last_weak_region_scores = None
 
         self._episode_started = False
 
@@ -430,15 +461,16 @@ class FeatureAugmentationEnv(gym.Env):
 
             return False
 
-        if method == "ROS":
+        # The toolbox decides feasibility for the chosen method on the
+        # ORIGINAL training rows. It never falls back to another method.
 
-            return bool(
-                np.any(
-                    self.y_train_original == target_class
-                )
-            )
-
-        return False
+        return can_augment(
+            self.X_train_original,
+            self.y_train_original,
+            target_class,
+            method,
+            amount
+        )
 
     # 18. Augmentation action masking
 
@@ -569,6 +601,22 @@ class FeatureAugmentationEnv(gym.Env):
 
         # XAI integration: Member 6
         # State construction: Member 4
+
+        if self.xai_provider is not None:
+
+            if shap_scores is None:
+
+                shap_scores = self.xai_provider.shap_scores(self)
+
+            if weak_region_scores is None:
+
+                weak_region_scores = (
+                    self.xai_provider.weak_region_scores(self)
+                )
+
+        self.last_shap_scores = shap_scores
+
+        self.last_weak_region_scores = weak_region_scores
 
         return build_states(
 
@@ -725,6 +773,12 @@ class FeatureAugmentationEnv(gym.Env):
             "redundancy_score": 0.0
         }
 
+        # Clear XAI caches for the new episode (spec Section 7)
+
+        if self.xai_provider is not None:
+
+            self.xai_provider.reset(self, seed=self.random_seed)
+
         states = self._get_states()
 
         info = self._get_info()
@@ -756,31 +810,18 @@ class FeatureAugmentationEnv(gym.Env):
 
         # Augmentation toolbox integration: Member 4
 
-        if method != "ROS":
+        # Returns exactly `amount` new rows (all original columns) built
+        # from the original training data. Raises if the method is
+        # infeasible; step() masks such actions before reaching this point.
 
-            raise NotImplementedError(
-                "Augmentation method is not available"
-            )
-
-        class_indices = np.where(
-            self.y_train_original == target_class
-        )[0]
-
-        selected_indices = self.np_random.choice(
-
-            class_indices,
-
-            size=amount,
-
-            replace=True
-
+        return augment(
+            self.X_train_original,
+            self.y_train_original,
+            target_class,
+            method,
+            amount,
+            self.np_random
         )
-
-        X_new = self.X_train_original[selected_indices]
-
-        y_new = self.y_train_original[selected_indices]
-
-        return X_new, y_new
 
     # 26. Validate additional samples
 

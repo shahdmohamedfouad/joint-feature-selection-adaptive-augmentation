@@ -1,8 +1,8 @@
 
-# =========================================
+# ==================================
 # Project Configuration
 # Phase 2 - Core Environment
-# =========================================
+# ==================================
 
 
 # 1. Random Forest Configuration
@@ -29,6 +29,18 @@ AUGMENTATION_RATIOS = [
     0.10,
     0.20
 ]
+
+# Augmentation toolbox settings (src/augmentation)
+
+# Neighbours examined by SMOTE / ADASYN. The toolbox lowers this
+# automatically for very small classes (never below 1).
+SMOTE_K_NEIGHBORS = 5
+
+ADASYN_K_NEIGHBORS = 5
+
+# Gaussian augmentation: noise standard deviation as a fraction of each
+# feature's standard deviation inside the target class.
+GAUSSIAN_NOISE_SCALE = 0.1
 
 
 # 4. Episode Configuration
@@ -77,3 +89,17 @@ REWARD_WEIGHTS = {
 }
 
 REWARD_TIME_SCALE = 1.0
+
+
+# 8. Baseline Configuration (src/evaluation/baselines_member4.py)
+
+# Feature-selection baselines (Mutual Information, RFE) try keeping these
+# fractions of the features; the best count is chosen on VALIDATION data.
+BASELINE_K_FRACTIONS = [0.25, 0.50, 0.75]
+
+# "Select-then-Augment" baseline: which feature selector ("MI" or "RFE")
+# runs first and which augmentation method ("ROS", "SMOTE", "ADASYN",
+# "Gaussian") is applied afterwards.
+BASELINE_SELECTOR = "MI"
+
+BASELINE_AUGMENTATION_METHOD = "SMOTE"
