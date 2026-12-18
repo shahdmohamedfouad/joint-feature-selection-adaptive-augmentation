@@ -67,8 +67,11 @@ SHAP before/after (Breast Cancer): after `area_worst` and `radius_worst` were dr
 importance moved to the correlated `perimeter_worst`, which became the top feature. The classifier
 finds the same information in a related feature, so these features are redundant.
 
-LIME (Pima, validation row 3, true class 0, predicted 1): `insu <= -0.16` (+0.194) and
-`-0.65 < plas <= -0.05` (+0.108) are the ranges that pushed the row toward the wrong class.
+LIME (Pima, validation row 3, true class 0, predicted 1): weights are toward the TRUE class 0.
+`insu <= -0.16` (+0.194) and `-0.65 < plas <= -0.05` (+0.108) support the correct class, while
+`preg > 0.63` (negative weight) pushes the row toward class 1 (diabetes). The model was wrong because
+the high pregnancy count outweighed the normal insulin and glucose values, which shows a case where the
+classifier over-relies on one risk factor.
 
 Figures: `results/xai/xai_demo_<dataset>_seed42/` (`shap_before_after.png`, `weak_region.png`,
 `lime_example.png`, `summary.json`). Decision logs: `logs/xai_demo_<dataset>_seed42_decisions.jsonl`.
