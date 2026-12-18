@@ -114,8 +114,10 @@ def plot_lime(example, path):
     fig, ax = plt.subplots(figsize=(8, 4))
     vals = [x["weight"] for x in w]
     ax.barh(range(len(w)), vals, color=["#54A24B" if v > 0 else "#E45756" for v in vals])
+    ax.axvline(0, color="black", linewidth=1)
     ax.set_yticks(range(len(w)), [x["rule"] for x in w])
-    ax.set_xlabel(f"LIME weight toward true class {example['true_class']}")
+    ax.set_xlabel(f"LIME weight toward true class {example['true_class']}  "
+                  "(green: toward true class, red: away from it)")
     ax.set_title(f"LIME: validation row {example['validation_row']} "
                  f"(true {example['true_class']}, predicted {example['predicted_class']})")
     fig.tight_layout()
