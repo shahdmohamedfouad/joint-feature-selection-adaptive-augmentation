@@ -1,0 +1,167 @@
+{
+  "run_id": "xai_demo_diabetes_seed42",
+  "steps": 7,
+  "final_macro_f1": 0.6665009528544203,
+  "selected_features": 5,
+  "synthetic_samples": 119,
+  "shap_cache": {
+    "computations": 8,
+    "hits": 0
+  },
+  "shap_comparison": {
+    "spearman_rank_correlation": 0.09523809523809526,
+    "top_k_overlap": 0.4,
+    "top_before": [
+      "plas",
+      "mass",
+      "age",
+      "preg",
+      "pedi"
+    ],
+    "top_after": [
+      "plas",
+      "preg",
+      "insu",
+      "pres",
+      "skin"
+    ],
+    "gained_importance": [
+      {
+        "feature": "plas",
+        "delta": 0.09697478437511076
+      },
+      {
+        "feature": "insu",
+        "delta": 0.06692233292875563
+      },
+      {
+        "feature": "pres",
+        "delta": 0.06546125934536846
+      },
+      {
+        "feature": "skin",
+        "delta": 0.06250844765118949
+      },
+      {
+        "feature": "preg",
+        "delta": 0.05760719351144458
+      }
+    ],
+    "lost_importance": [
+      {
+        "feature": "mass",
+        "delta": -0.15504003136941705
+      },
+      {
+        "feature": "age",
+        "delta": -0.11520067948423811
+      },
+      {
+        "feature": "pedi",
+        "delta": -0.08065659866233592
+      }
+    ]
+  },
+  "lime_misclassified": [
+    {
+      "explained_class": "0",
+      "predicted_class": "1",
+      "probabilities": [
+        0.48,
+        0.52
+      ],
+      "local_model_r2": 0.19708460971786856,
+      "weights": [
+        {
+          "rule": "insu <= -0.16",
+          "weight": 0.19362975230448057
+        },
+        {
+          "rule": "-0.65 < plas <= -0.05",
+          "weight": 0.10814576020375352
+        },
+        {
+          "rule": "preg > 0.63",
+          "weight": -0.08103416097233818
+        },
+        {
+          "rule": "skin <= -0.35",
+          "weight": 0.05012576498278893
+        },
+        {
+          "rule": "-0.68 < pres <= -0.02",
+          "weight": 0.01296595009552913
+        }
+      ],
+      "validation_row": 3,
+      "true_class": "0"
+    },
+    {
+      "explained_class": "1",
+      "predicted_class": "0",
+      "probabilities": [
+        0.62,
+        0.38
+      ],
+      "local_model_r2": 0.18551582778226827,
+      "weights": [
+        {
+          "rule": "insu <= -0.16",
+          "weight": -0.18845863100485655
+        },
+        {
+          "rule": "-0.65 < plas <= -0.05",
+          "weight": -0.1405745255825986
+        },
+        {
+          "rule": "preg > 0.63",
+          "weight": 0.06725975840596767
+        },
+        {
+          "rule": "-0.35 < skin <= 0.01",
+          "weight": -0.0289151872793902
+        },
+        {
+          "rule": "-0.68 < pres <= -0.02",
+          "weight": -0.006743650498410368
+        }
+      ],
+      "validation_row": 4,
+      "true_class": "1"
+    },
+    {
+      "explained_class": "0",
+      "predicted_class": "1",
+      "probabilities": [
+        0.24,
+        0.76
+      ],
+      "local_model_r2": 0.5369440451881109,
+      "weights": [
+        {
+          "rule": "plas > 0.78",
+          "weight": -0.36000030642259434
+        },
+        {
+          "rule": "insu > -0.04",
+          "weight": -0.17627023712854642
+        },
+        {
+          "rule": "skin > 0.49",
+          "weight": -0.05891135362745709
+        },
+        {
+          "rule": "-0.02 < pres <= 0.64",
+          "weight": -0.015234561337312661
+        },
+        {
+          "rule": "preg <= -0.86",
+          "weight": -0.01267496084723172
+        }
+      ],
+      "validation_row": 8,
+      "true_class": "0"
+    }
+  ],
+  "decision_log": "logs/xai_demo_diabetes_seed42_decisions.jsonl"
+}

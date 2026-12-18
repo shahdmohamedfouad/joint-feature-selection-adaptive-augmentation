@@ -399,6 +399,13 @@ python scripts/explain.py --checkpoint results/pima/ppo/best.pt
 python scripts/run_ablations.py --config configs/ablation.yaml
 ```
 
+**Run the XAI demo (Member 6)**
+```bash
+pip install -r requirements.txt
+python scripts/run_xai_demo.py --dataset wdbc       # or --dataset diabetes, add --light for speed
+```
+Writes explained decisions to `logs/` and SHAP/LIME figures to `results/xai/`.
+
 **Run tests**
 ```bash
 pytest tests/ -v
