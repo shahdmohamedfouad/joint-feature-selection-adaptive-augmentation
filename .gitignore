@@ -29,3 +29,11 @@ Thumbs.db
 # Experiment outputs
 runs/
 tensorboard/
+
+# Raw datasets (keep local, do not commit)
+data/raw/*
+!data/raw/.gitkeep
+
+
+# Ignore redundant Phase 3 CSV exports
+data/processed_phase3/*_seed*/*.csv

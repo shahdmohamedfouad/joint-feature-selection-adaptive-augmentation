@@ -6,3 +6,4 @@ matplotlib
 shap>=0.44
 lime>=0.2
 pytest
+openpyxl
