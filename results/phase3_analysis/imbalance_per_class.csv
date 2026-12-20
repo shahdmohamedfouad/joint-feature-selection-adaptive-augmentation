@@ -1,0 +1,14 @@
+dataset,class_id,class_name,total_count,train_count,val_count,test_count,proportion,ir_vs_majority,train_aug_budget
+wdbc,0,Benign (B),357,250,53,54,0.627417,1.0,0
+wdbc,1,Malignant (M),212,148,32,32,0.372583,1.684,102
+diabetes,0,Negative (0),500,350,75,75,0.651042,1.0,0
+diabetes,1,Positive (1),268,187,40,41,0.348958,1.8657,163
+creditcard,0,Normal (0),283253,198277,42488,42488,0.998333,1.0,0
+creditcard,1,Fraud (1),473,331,71,71,0.001667,598.8436,197946
+dry_bean,0,BARBUNYA,1322,925,199,198,0.097615,2.6823,1557
+dry_bean,1,BOMBAY,522,366,78,78,0.038544,6.7931,2116
+dry_bean,2,CALI,1630,1141,244,245,0.120357,2.1755,1341
+dry_bean,3,DERMASON,3546,2482,532,532,0.261833,1.0,0
+dry_bean,4,HOROZ,1860,1302,279,279,0.13734,1.9065,1180
+dry_bean,5,SEKER,2027,1419,304,304,0.149671,1.7494,1063
+dry_bean,6,SIRA,2636,1845,395,396,0.194639,1.3452,637

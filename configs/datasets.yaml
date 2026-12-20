@@ -1,0 +1,126 @@
+# Dataset registry and preprocessing specification (Phase 2 & Phase 3)
+
+defaults:
+  seeds: [42, 43, 44]
+  split:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+    stratified: true
+  imputation: median        # fitted on training split only
+  scaling: standard         # StandardScaler fitted on training split only
+  max_rows_for_csv_export: 20000
+
+datasets:
+  wdbc:
+    phase: 2
+    display_name: "Wisconsin Diagnostic Breast Cancer (WDBC)"
+    task: binary
+    n_classes: 2
+    n_features: 30
+    raw_samples: 569
+    cleaned_samples: 569
+    duplicates_removed: 0
+    raw_path: "data/raw/wdbc.data"
+    processed_dir: "data/processed"
+    target_column: "Diagnosis"
+    aliases: ["wdbc", "breast_cancer", "wisconsin"]
+    class_mapping:
+      0: "Benign (B)"
+      1: "Malignant (M)"
+    preprocessing:
+      - "drop ID column"
+      - "duplicate removal"
+      - "median imputation fitted on train"
+      - "standard scaling fitted on train"
+    source:
+      provider: "UCI Machine Learning Repository"
+      url: "https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data"
+
+  diabetes:
+    phase: 2
+    display_name: "Pima Indians Diabetes"
+    task: binary
+    n_classes: 2
+    n_features: 8
+    raw_samples: 768
+    cleaned_samples: 768
+    duplicates_removed: 0
+    raw_path: "data/raw/diabetes.csv"
+    processed_dir: "data/processed"
+    target_column: "Outcome"
+    aliases: ["diabetes", "pima", "pima_diabetes"]
+    class_mapping:
+      0: "Negative (0)"
+      1: "Positive (1)"
+    preprocessing:
+      - "zeros-as-missing (Glucose, BloodPressure, SkinThickness, Insulin, BMI)"
+      - "duplicate removal"
+      - "median imputation fitted on train"
+      - "standard scaling fitted on train"
+    source:
+      provider: "OpenML / Kaggle (Pima Indians Diabetes)"
+      openml_id: 37
+
+  creditcard:
+    phase: 3
+    display_name: "Credit Card Fraud Detection"
+    task: binary
+    n_classes: 2
+    n_features: 30
+    raw_samples: 284807
+    cleaned_samples: 283726
+    duplicates_removed: 1081
+    raw_path: "data/raw/creditcard.csv"
+    processed_dir: "data/processed_phase3"
+    target_column: "Class"
+    aliases: ["creditcard", "credit_card", "credit-card", "credit_card_fraud", "fraud"]
+    class_mapping:
+      0: "Normal (0)"
+      1: "Fraud (1)"
+    preprocessing:
+      - "duplicate removal"
+      - "median imputation fitted on train"
+      - "standard scaling fitted on train"
+    imbalance_profile:
+      severity: "extreme"
+      imbalance_ratio: 598.844
+      minority_share: 0.0017
+    source:
+      provider: "OpenML / Kaggle (ULB Machine Learning Group)"
+      openml_id: 1597
+      kaggle_slug: "mlg-ulb/creditcardfraud"
+
+  dry_bean:
+    phase: 3
+    display_name: "Dry Bean Dataset"
+    task: multiclass
+    n_classes: 7
+    n_features: 16
+    raw_samples: 13611
+    cleaned_samples: 13543
+    duplicates_removed: 68
+    raw_path: "data/raw/dry_bean_extracted/DryBeanDataset/Dry_Bean_Dataset.xlsx"
+    processed_dir: "data/processed_phase3"
+    target_column: "Class"
+    aliases: ["dry_bean", "drybean", "dry-bean"]
+    class_mapping:
+      0: "BARBUNYA"
+      1: "BOMBAY"
+      2: "CALI"
+      3: "DERMASON"
+      4: "HOROZ"
+      5: "SEKER"
+      6: "SIRA"
+    preprocessing:
+      - "duplicate removal"
+      - "median imputation fitted on train"
+      - "standard scaling fitted on train"
+    imbalance_profile:
+      severity: "moderate"
+      imbalance_ratio: 6.793
+      minority_share: 0.0385
+    source:
+      provider: "UCI Machine Learning Repository"
+      uci_id: 602
+      url: "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip"

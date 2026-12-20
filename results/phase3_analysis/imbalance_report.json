@@ -1,0 +1,675 @@
+{
+  "wdbc": {
+    "dataset": "wdbc",
+    "seed": 42,
+    "n_features": 30,
+    "n_classes": 2,
+    "splits": {
+      "all": {
+        "n_samples": 569,
+        "n_classes": 2,
+        "counts": {
+          "0": 357,
+          "1": 212
+        },
+        "proportions": {
+          "0": 0.627417,
+          "1": 0.372583
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.684
+        },
+        "majority_class": 0,
+        "majority_count": 357,
+        "minority_class": 1,
+        "minority_count": 212,
+        "imbalance_ratio": 1.684,
+        "minority_share": 0.372583,
+        "shannon_entropy": 0.9526,
+        "normalized_entropy": 0.9526,
+        "effective_classes": 1.878,
+        "gini_diversity": 0.4675,
+        "severity": "low",
+        "class_names": {
+          "0": "Benign (B)",
+          "1": "Malignant (M)"
+        }
+      },
+      "train": {
+        "n_samples": 398,
+        "n_classes": 2,
+        "counts": {
+          "0": 250,
+          "1": 148
+        },
+        "proportions": {
+          "0": 0.628141,
+          "1": 0.371859
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.6892
+        },
+        "majority_class": 0,
+        "majority_count": 250,
+        "minority_class": 1,
+        "minority_count": 148,
+        "imbalance_ratio": 1.6892,
+        "minority_share": 0.371859,
+        "shannon_entropy": 0.9521,
+        "normalized_entropy": 0.9521,
+        "effective_classes": 1.8767,
+        "gini_diversity": 0.4672,
+        "severity": "low",
+        "class_names": {
+          "0": "Benign (B)",
+          "1": "Malignant (M)"
+        }
+      },
+      "val": {
+        "n_samples": 85,
+        "n_classes": 2,
+        "counts": {
+          "0": 53,
+          "1": 32
+        },
+        "proportions": {
+          "0": 0.623529,
+          "1": 0.376471
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.6562
+        },
+        "majority_class": 0,
+        "majority_count": 53,
+        "minority_class": 1,
+        "minority_count": 32,
+        "imbalance_ratio": 1.6562,
+        "minority_share": 0.376471,
+        "shannon_entropy": 0.9555,
+        "normalized_entropy": 0.9555,
+        "effective_classes": 1.8849,
+        "gini_diversity": 0.4695,
+        "severity": "low",
+        "class_names": {
+          "0": "Benign (B)",
+          "1": "Malignant (M)"
+        }
+      },
+      "test": {
+        "n_samples": 86,
+        "n_classes": 2,
+        "counts": {
+          "0": 54,
+          "1": 32
+        },
+        "proportions": {
+          "0": 0.627907,
+          "1": 0.372093
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.6875
+        },
+        "majority_class": 0,
+        "majority_count": 54,
+        "minority_class": 1,
+        "minority_count": 32,
+        "imbalance_ratio": 1.6875,
+        "minority_share": 0.372093,
+        "shannon_entropy": 0.9523,
+        "normalized_entropy": 0.9523,
+        "effective_classes": 1.8772,
+        "gini_diversity": 0.4673,
+        "severity": "low",
+        "class_names": {
+          "0": "Benign (B)",
+          "1": "Malignant (M)"
+        }
+      }
+    },
+    "stratification_max_drift": 0.003888,
+    "augmentation_budget": {
+      "majority_count": 250,
+      "class_budgets": {
+        "0": 0,
+        "1": 102
+      },
+      "total_budget": 102,
+      "budget_to_train_ratio": 0.2563,
+      "nominal_amounts": {
+        "0.05": 6,
+        "0.1": 11,
+        "0.2": 21
+      }
+    }
+  },
+  "diabetes": {
+    "dataset": "diabetes",
+    "seed": 42,
+    "n_features": 8,
+    "n_classes": 2,
+    "splits": {
+      "all": {
+        "n_samples": 768,
+        "n_classes": 2,
+        "counts": {
+          "0": 500,
+          "1": 268
+        },
+        "proportions": {
+          "0": 0.651042,
+          "1": 0.348958
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.8657
+        },
+        "majority_class": 0,
+        "majority_count": 500,
+        "minority_class": 1,
+        "minority_count": 268,
+        "imbalance_ratio": 1.8657,
+        "minority_share": 0.348958,
+        "shannon_entropy": 0.9331,
+        "normalized_entropy": 0.9331,
+        "effective_classes": 1.8328,
+        "gini_diversity": 0.4544,
+        "severity": "low",
+        "class_names": {
+          "0": "Negative (0)",
+          "1": "Positive (1)"
+        }
+      },
+      "train": {
+        "n_samples": 537,
+        "n_classes": 2,
+        "counts": {
+          "0": 350,
+          "1": 187
+        },
+        "proportions": {
+          "0": 0.651769,
+          "1": 0.348231
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.8717
+        },
+        "majority_class": 0,
+        "majority_count": 350,
+        "minority_class": 1,
+        "minority_count": 187,
+        "imbalance_ratio": 1.8717,
+        "minority_share": 0.348231,
+        "shannon_entropy": 0.9325,
+        "normalized_entropy": 0.9325,
+        "effective_classes": 1.8313,
+        "gini_diversity": 0.4539,
+        "severity": "low",
+        "class_names": {
+          "0": "Negative (0)",
+          "1": "Positive (1)"
+        }
+      },
+      "val": {
+        "n_samples": 115,
+        "n_classes": 2,
+        "counts": {
+          "0": 75,
+          "1": 40
+        },
+        "proportions": {
+          "0": 0.652174,
+          "1": 0.347826
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.875
+        },
+        "majority_class": 0,
+        "majority_count": 75,
+        "minority_class": 1,
+        "minority_count": 40,
+        "imbalance_ratio": 1.875,
+        "minority_share": 0.347826,
+        "shannon_entropy": 0.9321,
+        "normalized_entropy": 0.9321,
+        "effective_classes": 1.8304,
+        "gini_diversity": 0.4537,
+        "severity": "low",
+        "class_names": {
+          "0": "Negative (0)",
+          "1": "Positive (1)"
+        }
+      },
+      "test": {
+        "n_samples": 116,
+        "n_classes": 2,
+        "counts": {
+          "0": 75,
+          "1": 41
+        },
+        "proportions": {
+          "0": 0.646552,
+          "1": 0.353448
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 1.8293
+        },
+        "majority_class": 0,
+        "majority_count": 75,
+        "minority_class": 1,
+        "minority_count": 41,
+        "imbalance_ratio": 1.8293,
+        "minority_share": 0.353448,
+        "shannon_entropy": 0.9371,
+        "normalized_entropy": 0.9371,
+        "effective_classes": 1.8418,
+        "gini_diversity": 0.457,
+        "severity": "low",
+        "class_names": {
+          "0": "Negative (0)",
+          "1": "Positive (1)"
+        }
+      }
+    },
+    "stratification_max_drift": 0.00449,
+    "augmentation_budget": {
+      "majority_count": 350,
+      "class_budgets": {
+        "0": 0,
+        "1": 163
+      },
+      "total_budget": 163,
+      "budget_to_train_ratio": 0.3035,
+      "nominal_amounts": {
+        "0.05": 9,
+        "0.1": 17,
+        "0.2": 33
+      }
+    }
+  },
+  "creditcard": {
+    "dataset": "creditcard",
+    "seed": 42,
+    "n_features": 30,
+    "n_classes": 2,
+    "splits": {
+      "all": {
+        "n_samples": 283726,
+        "n_classes": 2,
+        "counts": {
+          "0": 283253,
+          "1": 473
+        },
+        "proportions": {
+          "0": 0.998333,
+          "1": 0.001667
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 598.8436
+        },
+        "majority_class": 0,
+        "majority_count": 283253,
+        "minority_class": 1,
+        "minority_count": 473,
+        "imbalance_ratio": 598.8436,
+        "minority_share": 0.001667,
+        "shannon_entropy": 0.0178,
+        "normalized_entropy": 0.0178,
+        "effective_classes": 1.0033,
+        "gini_diversity": 0.0033,
+        "severity": "extreme",
+        "class_names": {
+          "0": "Normal (0)",
+          "1": "Fraud (1)"
+        }
+      },
+      "train": {
+        "n_samples": 198608,
+        "n_classes": 2,
+        "counts": {
+          "0": 198277,
+          "1": 331
+        },
+        "proportions": {
+          "0": 0.998333,
+          "1": 0.001667
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 599.0242
+        },
+        "majority_class": 0,
+        "majority_count": 198277,
+        "minority_class": 1,
+        "minority_count": 331,
+        "imbalance_ratio": 599.0242,
+        "minority_share": 0.001667,
+        "shannon_entropy": 0.0178,
+        "normalized_entropy": 0.0178,
+        "effective_classes": 1.0033,
+        "gini_diversity": 0.0033,
+        "severity": "extreme",
+        "class_names": {
+          "0": "Normal (0)",
+          "1": "Fraud (1)"
+        }
+      },
+      "val": {
+        "n_samples": 42559,
+        "n_classes": 2,
+        "counts": {
+          "0": 42488,
+          "1": 71
+        },
+        "proportions": {
+          "0": 0.998332,
+          "1": 0.001668
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 598.4225
+        },
+        "majority_class": 0,
+        "majority_count": 42488,
+        "minority_class": 1,
+        "minority_count": 71,
+        "imbalance_ratio": 598.4225,
+        "minority_share": 0.001668,
+        "shannon_entropy": 0.0178,
+        "normalized_entropy": 0.0178,
+        "effective_classes": 1.0033,
+        "gini_diversity": 0.0033,
+        "severity": "extreme",
+        "class_names": {
+          "0": "Normal (0)",
+          "1": "Fraud (1)"
+        }
+      },
+      "test": {
+        "n_samples": 42559,
+        "n_classes": 2,
+        "counts": {
+          "0": 42488,
+          "1": 71
+        },
+        "proportions": {
+          "0": 0.998332,
+          "1": 0.001668
+        },
+        "per_class_ir": {
+          "0": 1.0,
+          "1": 598.4225
+        },
+        "majority_class": 0,
+        "majority_count": 42488,
+        "minority_class": 1,
+        "minority_count": 71,
+        "imbalance_ratio": 598.4225,
+        "minority_share": 0.001668,
+        "shannon_entropy": 0.0178,
+        "normalized_entropy": 0.0178,
+        "effective_classes": 1.0033,
+        "gini_diversity": 0.0033,
+        "severity": "extreme",
+        "class_names": {
+          "0": "Normal (0)",
+          "1": "Fraud (1)"
+        }
+      }
+    },
+    "stratification_max_drift": 1e-06,
+    "augmentation_budget": {
+      "majority_count": 198277,
+      "class_budgets": {
+        "0": 0,
+        "1": 197946
+      },
+      "total_budget": 197946,
+      "budget_to_train_ratio": 0.9967,
+      "nominal_amounts": {
+        "0.05": 9898,
+        "0.1": 19795,
+        "0.2": 39590
+      }
+    }
+  },
+  "dry_bean": {
+    "dataset": "dry_bean",
+    "seed": 42,
+    "n_features": 16,
+    "n_classes": 7,
+    "splits": {
+      "all": {
+        "n_samples": 13543,
+        "n_classes": 7,
+        "counts": {
+          "0": 1322,
+          "1": 522,
+          "2": 1630,
+          "3": 3546,
+          "4": 1860,
+          "5": 2027,
+          "6": 2636
+        },
+        "proportions": {
+          "0": 0.097615,
+          "1": 0.038544,
+          "2": 0.120357,
+          "3": 0.261833,
+          "4": 0.13734,
+          "5": 0.149671,
+          "6": 0.194639
+        },
+        "per_class_ir": {
+          "0": 2.6823,
+          "1": 6.7931,
+          "2": 2.1755,
+          "3": 1.0,
+          "4": 1.9065,
+          "5": 1.7494,
+          "6": 1.3452
+        },
+        "majority_class": 3,
+        "majority_count": 3546,
+        "minority_class": 1,
+        "minority_count": 522,
+        "imbalance_ratio": 6.7931,
+        "minority_share": 0.038544,
+        "shannon_entropy": 2.6456,
+        "normalized_entropy": 0.9424,
+        "effective_classes": 5.7735,
+        "gini_diversity": 0.8268,
+        "severity": "moderate",
+        "class_names": {
+          "0": "BARBUNYA",
+          "1": "BOMBAY",
+          "2": "CALI",
+          "3": "DERMASON",
+          "4": "HOROZ",
+          "5": "SEKER",
+          "6": "SIRA"
+        }
+      },
+      "train": {
+        "n_samples": 9480,
+        "n_classes": 7,
+        "counts": {
+          "0": 925,
+          "1": 366,
+          "2": 1141,
+          "3": 2482,
+          "4": 1302,
+          "5": 1419,
+          "6": 1845
+        },
+        "proportions": {
+          "0": 0.097574,
+          "1": 0.038608,
+          "2": 0.120359,
+          "3": 0.261814,
+          "4": 0.137342,
+          "5": 0.149684,
+          "6": 0.19462
+        },
+        "per_class_ir": {
+          "0": 2.6832,
+          "1": 6.7814,
+          "2": 2.1753,
+          "3": 1.0,
+          "4": 1.9063,
+          "5": 1.7491,
+          "6": 1.3453
+        },
+        "majority_class": 3,
+        "majority_count": 2482,
+        "minority_class": 1,
+        "minority_count": 366,
+        "imbalance_ratio": 6.7814,
+        "minority_share": 0.038608,
+        "shannon_entropy": 2.6457,
+        "normalized_entropy": 0.9424,
+        "effective_classes": 5.774,
+        "gini_diversity": 0.8268,
+        "severity": "moderate",
+        "class_names": {
+          "0": "BARBUNYA",
+          "1": "BOMBAY",
+          "2": "CALI",
+          "3": "DERMASON",
+          "4": "HOROZ",
+          "5": "SEKER",
+          "6": "SIRA"
+        }
+      },
+      "val": {
+        "n_samples": 2031,
+        "n_classes": 7,
+        "counts": {
+          "0": 199,
+          "1": 78,
+          "2": 244,
+          "3": 532,
+          "4": 279,
+          "5": 304,
+          "6": 395
+        },
+        "proportions": {
+          "0": 0.097981,
+          "1": 0.038405,
+          "2": 0.120138,
+          "3": 0.26194,
+          "4": 0.137371,
+          "5": 0.14968,
+          "6": 0.194485
+        },
+        "per_class_ir": {
+          "0": 2.6734,
+          "1": 6.8205,
+          "2": 2.1803,
+          "3": 1.0,
+          "4": 1.9068,
+          "5": 1.75,
+          "6": 1.3468
+        },
+        "majority_class": 3,
+        "majority_count": 532,
+        "minority_class": 1,
+        "minority_count": 78,
+        "imbalance_ratio": 6.8205,
+        "minority_share": 0.038405,
+        "shannon_entropy": 2.6455,
+        "normalized_entropy": 0.9423,
+        "effective_classes": 5.773,
+        "gini_diversity": 0.8268,
+        "severity": "moderate",
+        "class_names": {
+          "0": "BARBUNYA",
+          "1": "BOMBAY",
+          "2": "CALI",
+          "3": "DERMASON",
+          "4": "HOROZ",
+          "5": "SEKER",
+          "6": "SIRA"
+        }
+      },
+      "test": {
+        "n_samples": 2032,
+        "n_classes": 7,
+        "counts": {
+          "0": 198,
+          "1": 78,
+          "2": 245,
+          "3": 532,
+          "4": 279,
+          "5": 304,
+          "6": 396
+        },
+        "proportions": {
+          "0": 0.097441,
+          "1": 0.038386,
+          "2": 0.120571,
+          "3": 0.261811,
+          "4": 0.137303,
+          "5": 0.149606,
+          "6": 0.194882
+        },
+        "per_class_ir": {
+          "0": 2.6869,
+          "1": 6.8205,
+          "2": 2.1714,
+          "3": 1.0,
+          "4": 1.9068,
+          "5": 1.75,
+          "6": 1.3434
+        },
+        "majority_class": 3,
+        "majority_count": 532,
+        "minority_class": 1,
+        "minority_count": 78,
+        "imbalance_ratio": 6.8205,
+        "minority_share": 0.038386,
+        "shannon_entropy": 2.6452,
+        "normalized_entropy": 0.9422,
+        "effective_classes": 5.7715,
+        "gini_diversity": 0.8267,
+        "severity": "moderate",
+        "class_names": {
+          "0": "BARBUNYA",
+          "1": "BOMBAY",
+          "2": "CALI",
+          "3": "DERMASON",
+          "4": "HOROZ",
+          "5": "SEKER",
+          "6": "SIRA"
+        }
+      }
+    },
+    "stratification_max_drift": 0.000366,
+    "augmentation_budget": {
+      "majority_count": 2482,
+      "class_budgets": {
+        "0": 1557,
+        "1": 2116,
+        "2": 1341,
+        "3": 0,
+        "4": 1180,
+        "5": 1063,
+        "6": 637
+      },
+      "total_budget": 7894,
+      "budget_to_train_ratio": 0.8327,
+      "nominal_amounts": {
+        "0.05": 395,
+        "0.1": 790,
+        "0.2": 1579
+      }
+    }
+  }
+}

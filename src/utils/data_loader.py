@@ -53,6 +53,13 @@ TEST_SIZE = 0.15
 # Avoid creating very large CSV files.
 MAX_ROWS_FOR_CSV_EXPORT = 20000
 
+AVAILABLE_DATASETS = (
+    "wdbc",
+    "diabetes",
+    "creditcard",
+    "dry_bean",
+)
+
 
 # ---------------------------------------------------------------
 # Dataset aliases
@@ -69,10 +76,13 @@ DATASET_ALIASES = {
 
     "creditcard": "creditcard",
     "credit_card": "creditcard",
+    "credit-card": "creditcard",
+    "credit_card_fraud": "creditcard",
     "fraud": "creditcard",
 
     "dry_bean": "dry_bean",
     "drybean": "dry_bean",
+    "dry-bean": "dry_bean",
 }
 
 
@@ -240,10 +250,18 @@ def _load_diabetes(data_dir):
 def _load_creditcard(data_dir):
     """Load Credit Card Fraud Detection dataset."""
 
-    file_path = data_dir / "creditcard.csv"
+    candidates = [
+        data_dir / "creditcard.csv",
+        data_dir / "creditcard" / "creditcard.csv",
+        data_dir / "creditcard.csv.zip",
+    ]
+    file_path = next((p for p in candidates if p.exists()), None)
 
-    if not file_path.exists():
-        raise FileNotFoundError(f"File not found: {file_path}")
+    if file_path is None:
+        raise FileNotFoundError(
+            f"File not found: {candidates[0]} "
+            "(run 'python -m scripts.download_data --datasets creditcard')"
+        )
 
     df = pd.read_csv(file_path)
 
@@ -262,17 +280,25 @@ def _load_creditcard(data_dir):
 def _load_dry_bean(data_dir):
     """Load Dry Bean multiclass classification dataset."""
 
-    file_path = (
-        data_dir
-        / "dry_bean_extracted"
-        / "DryBeanDataset"
-        / "Dry_Bean_Dataset.xlsx"
-    )
+    candidates = [
+        data_dir / "dry_bean_extracted" / "DryBeanDataset" / "Dry_Bean_Dataset.xlsx",
+        data_dir / "DryBeanDataset" / "Dry_Bean_Dataset.xlsx",
+        data_dir / "dry_bean" / "Dry_Bean_Dataset.xlsx",
+        data_dir / "Dry_Bean_Dataset.xlsx",
+        data_dir / "dry_bean.csv",
+    ]
+    file_path = next((p for p in candidates if p.exists()), None)
 
-    if not file_path.exists():
-        raise FileNotFoundError(f"File not found: {file_path}")
+    if file_path is None:
+        raise FileNotFoundError(
+            f"File not found: {candidates[0]} "
+            "(run 'python -m scripts.download_data --datasets dry_bean')"
+        )
 
-    df = pd.read_excel(file_path)
+    if file_path.suffix.lower() == ".csv":
+        df = pd.read_csv(file_path)
+    else:
+        df = pd.read_excel(file_path)
 
     if "Class" not in df.columns:
         raise ValueError(
@@ -403,7 +429,43 @@ def _split(X, y, seed):
 # Public API: load_dataset
 # ---------------------------------------------------------------
 
-def load_dataset(name, seed=42, verbose=False):
+def _validate_splits(X_train, y_train, X_val, y_val, X_test, y_test, feature_names):
+    """Validate shapes, finiteness, and class alignment across all splits."""
+
+    n_features = len(feature_names)
+    train_classes = np.unique(y_train)
+
+    if len(train_classes) < 2:
+        raise ValueError("Dataset must contain at least two classes.")
+
+    for split_name, split_X, split_y in [
+        ("Train", X_train, y_train),
+        ("Validation", X_val, y_val),
+        ("Test", X_test, y_test),
+    ]:
+        if split_X.ndim != 2 or split_X.shape[1] != n_features:
+            raise ValueError(
+                f"{split_name} has shape {split_X.shape}; "
+                f"expected (N, {n_features})."
+            )
+
+        if len(split_X) != len(split_y) or len(split_X) == 0:
+            raise ValueError(
+                f"{split_name} feature and label lengths must match and be non-zero."
+            )
+
+        if not np.isfinite(split_X).all():
+            raise ValueError(
+                f"{split_name} contains invalid feature values."
+            )
+
+        if not np.array_equal(np.unique(split_y), train_classes):
+            raise ValueError(
+                f"{split_name} does not contain all target classes."
+            )
+
+
+def load_dataset(name, seed=42, verbose=False, allow_processed_fallback=True):
     """
     Load, clean, preprocess and split a dataset.
 
@@ -412,6 +474,10 @@ def load_dataset(name, seed=42, verbose=False):
         diabetes
         creditcard
         dry_bean
+
+    If the raw dataset file is unavailable locally and
+    ``allow_processed_fallback=True``, loads the pre-processed splits for
+    ``seed`` from ``data/processed*`` when available.
 
     Returns:
         Dictionary containing:
@@ -423,10 +489,19 @@ def load_dataset(name, seed=42, verbose=False):
 
     dataset_name = _resolve_name(name)
 
-    data_dir = _get_data_directory()
-
-    # 1. Load raw data.
-    X, y, n_zero_missing = _LOADERS[dataset_name](data_dir)
+    try:
+        data_dir = _get_data_directory()
+        X, y, n_zero_missing = _LOADERS[dataset_name](data_dir)
+    except FileNotFoundError:
+        processed_file = _processed_path(dataset_name, seed).with_suffix(".npz")
+        if allow_processed_fallback and processed_file.exists():
+            _log(
+                verbose,
+                f"Raw file unavailable for '{dataset_name}'; "
+                f"loading processed splits from {processed_file}."
+            )
+            return _load_npz(processed_file)
+        raise
 
     n_raw = len(X)
 
@@ -483,33 +558,15 @@ def load_dataset(name, seed=42, verbose=False):
     X_val = scaler.transform(X_val)
     X_test = scaler.transform(X_test)
 
+    y_train = np.asarray(y_train, dtype=np.int64)
+    y_val = np.asarray(y_val, dtype=np.int64)
+    y_test = np.asarray(y_test, dtype=np.int64)
+
     # 8. Validate data contract.
+    _validate_splits(
+        X_train, y_train, X_val, y_val, X_test, y_test, feature_names
+    )
     n_features = len(feature_names)
-
-    for split_name, split_X, split_y in [
-        ("Train", X_train, y_train),
-        ("Validation", X_val, y_val),
-        ("Test", X_test, y_test),
-    ]:
-
-        if (
-            split_X.ndim != 2
-            or split_X.shape[1] != n_features
-        ):
-            raise ValueError(
-                f"{split_name} has shape {split_X.shape}; "
-                f"expected (N, {n_features})."
-            )
-
-        if not np.isfinite(split_X).all():
-            raise ValueError(
-                f"{split_name} contains invalid feature values."
-            )
-
-        if len(np.unique(split_y)) != len(classes):
-            raise ValueError(
-                f"{split_name} does not contain all target classes."
-            )
 
     # 9. Report.
     _log(verbose, f"\nDataset: {dataset_name}")
@@ -561,7 +618,7 @@ def load_dataset(name, seed=42, verbose=False):
 # Dataset summary and class imbalance analysis
 # ---------------------------------------------------------------
 
-def dataset_summary(name, seed=42):
+def dataset_summary(name, seed=42, data=None):
     """
     Analyze class distribution and imbalance.
 
@@ -581,14 +638,15 @@ def dataset_summary(name, seed=42):
 
     dataset_name = _resolve_name(name)
 
-    processed_file = (
-        _processed_path(dataset_name, seed).with_suffix(".npz")
-    )
+    if data is None:
+        processed_file = (
+            _processed_path(dataset_name, seed).with_suffix(".npz")
+        )
 
-    if processed_file.exists():
-        data = load_processed(dataset_name, seed)
-    else:
-        data = load_dataset(dataset_name, seed=seed)
+        if processed_file.exists():
+            data = load_processed(dataset_name, seed)
+        else:
+            data = load_dataset(dataset_name, seed=seed)
 
     y_all = np.concatenate([
         data["y_train"],
@@ -809,6 +867,33 @@ def save_processed(name, seed=42, export_csv=True):
     return base.with_suffix(".npz")
 
 
+def _load_npz(path):
+    """Load and validate processed dataset splits from an NPZ archive."""
+
+    with np.load(path, allow_pickle=False) as npz:
+        data = {
+            "X_train": np.asarray(npz["X_train"], dtype=float),
+            "y_train": np.asarray(npz["y_train"], dtype=np.int64),
+            "X_val": np.asarray(npz["X_val"], dtype=float),
+            "y_val": np.asarray(npz["y_val"], dtype=np.int64),
+            "X_test": np.asarray(npz["X_test"], dtype=float),
+            "y_test": np.asarray(npz["y_test"], dtype=np.int64),
+            "feature_names": npz["feature_names"].tolist(),
+        }
+
+    _validate_splits(
+        data["X_train"],
+        data["y_train"],
+        data["X_val"],
+        data["y_val"],
+        data["X_test"],
+        data["y_test"],
+        data["feature_names"],
+    )
+
+    return data
+
+
 def load_processed(name, seed=42):
     """
     Load saved processed splits.
@@ -819,20 +904,9 @@ def load_processed(name, seed=42):
     path = _processed_path(name, seed).with_suffix(".npz")
 
     if not path.exists():
-        return load_dataset(name, seed=seed)
+        return load_dataset(name, seed=seed, allow_processed_fallback=False)
 
-    with np.load(path, allow_pickle=False) as npz:
-
-        data = {
-            key: npz[key]
-            for key in SPLIT_KEYS
-        }
-
-        data["feature_names"] = (
-            npz["feature_names"].tolist()
-        )
-
-    return data
+    return _load_npz(path)
 
 
 # ---------------------------------------------------------------

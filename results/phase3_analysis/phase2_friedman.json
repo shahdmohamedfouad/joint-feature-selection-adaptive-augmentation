@@ -1,0 +1,14 @@
+{
+  "n_methods": 3,
+  "n_blocks": 6,
+  "statistic": 3.6470588235294055,
+  "pvalue": 0.16145490331307955,
+  "significant": false,
+  "average_ranks": {
+    "Baseline (No Aug)": 2.0833333333333335,
+    "Double DQN": 1.5,
+    "Random Masked": 2.4166666666666665
+  },
+  "critical_difference": 1.3531361644454574,
+  "alpha": 0.05
+}

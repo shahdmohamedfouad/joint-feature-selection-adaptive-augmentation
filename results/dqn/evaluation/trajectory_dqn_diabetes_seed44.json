@@ -1,0 +1,86 @@
+{
+  "run_id": "dqn_diabetes_seed44",
+  "trajectory": [
+    {
+      "step": 0,
+      "val_macro_f1": 0.7330357142857142,
+      "selected_features": 8,
+      "synthetic_samples": 0,
+      "feature_action": null,
+      "augmentation_action": null,
+      "reward": 0.0
+    },
+    {
+      "step": 1,
+      "val_macro_f1": 0.6735646918780331,
+      "selected_features": 7,
+      "synthetic_samples": 0,
+      "feature_action": "Drop feature 3 (skin)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.060346022407681096
+    },
+    {
+      "step": 2,
+      "val_macro_f1": 0.6842058641155107,
+      "selected_features": 6,
+      "synthetic_samples": 17,
+      "feature_action": "Drop feature 6 (pedi)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 17 samples",
+      "reward": 0.00924520782314477
+    },
+    {
+      "step": 3,
+      "val_macro_f1": 0.7535714285714286,
+      "selected_features": 7,
+      "synthetic_samples": 34,
+      "feature_action": "Restore feature 6 (pedi)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 17 samples",
+      "reward": 0.06773271156733594
+    },
+    {
+      "step": 4,
+      "val_macro_f1": 0.7045796793338648,
+      "selected_features": 6,
+      "synthetic_samples": 51,
+      "feature_action": "Drop feature 2 (pres)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 17 samples",
+      "reward": -0.0506198548162288
+    },
+    {
+      "step": 5,
+      "val_macro_f1": 0.7290812320041882,
+      "selected_features": 5,
+      "synthetic_samples": 68,
+      "feature_action": "Drop feature 0 (preg)",
+      "augmentation_action": "Augment class 1 with ROS (budget share 10%), adding 17 samples",
+      "reward": 0.022785458148901306
+    },
+    {
+      "step": 6,
+      "val_macro_f1": 0.7290812320041882,
+      "selected_features": 4,
+      "synthetic_samples": 68,
+      "feature_action": "Drop feature 4 (insu)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.0015910945214220812
+    },
+    {
+      "step": 7,
+      "val_macro_f1": 0.7409909909909911,
+      "selected_features": 5,
+      "synthetic_samples": 85,
+      "feature_action": "Restore feature 4 (insu)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 17 samples",
+      "reward": 0.010085543723707843
+    },
+    {
+      "step": 8,
+      "val_macro_f1": 0.7526881720430108,
+      "selected_features": 4,
+      "synthetic_samples": 85,
+      "feature_action": "Drop feature 4 (insu)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": 0.0099979657889246
+    }
+  ]
+}

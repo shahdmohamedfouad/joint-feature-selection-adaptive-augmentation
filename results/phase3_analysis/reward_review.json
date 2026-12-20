@@ -1,0 +1,302 @@
+{
+  "current_weights": {
+    "feature": 0.001,
+    "sample": 0.001,
+    "redundancy": 0.001,
+    "time": 0.0
+  },
+  "time_scale": 1.0,
+  "sample_reward_components": {
+    "reward": 0.008733333333333343,
+    "f1_delta": 0.010000000000000009,
+    "feature_penalty": 0.0006666666666666666,
+    "sample_penalty": 0.0001,
+    "redundancy_penalty": 0.0005,
+    "time_penalty": 0.0,
+    "redundancy_score": 0.5
+  },
+  "dataset_probes": [
+    {
+      "dataset": "wdbc",
+      "seed": 42,
+      "n_train": 398,
+      "n_val": 85,
+      "n_features": 30,
+      "n_classes": 2,
+      "total_budget": 102,
+      "minority_class": 1,
+      "baseline_val_f1": 0.948485,
+      "baseline_fit_time_s": 0.0767,
+      "drop_1_feature_delta": 0.0,
+      "headroom_to_1": 0.051515,
+      "augmentation_5pct_probes": {
+        "ROS": {
+          "added_samples": 6,
+          "budget_fraction": 0.0588,
+          "f1_after": 0.948485,
+          "f1_delta": 0.0,
+          "redundancy_score": 1.0,
+          "fit_time_s": 0.0699
+        },
+        "SMOTE": {
+          "added_samples": 6,
+          "budget_fraction": 0.0588,
+          "f1_after": 0.948485,
+          "f1_delta": 0.0,
+          "redundancy_score": 0.7281,
+          "fit_time_s": 0.0934
+        },
+        "Gaussian": {
+          "added_samples": 6,
+          "budget_fraction": 0.0588,
+          "f1_after": 0.948485,
+          "f1_delta": 0.0,
+          "redundancy_score": 0.793,
+          "fit_time_s": 0.0998
+        }
+      }
+    },
+    {
+      "dataset": "diabetes",
+      "seed": 42,
+      "n_train": 537,
+      "n_val": 115,
+      "n_features": 8,
+      "n_classes": 2,
+      "total_budget": 163,
+      "minority_class": 1,
+      "baseline_val_f1": 0.732903,
+      "baseline_fit_time_s": 0.1003,
+      "drop_1_feature_delta": -0.028288,
+      "headroom_to_1": 0.267097,
+      "augmentation_5pct_probes": {
+        "ROS": {
+          "added_samples": 9,
+          "budget_fraction": 0.0552,
+          "f1_after": 0.72488,
+          "f1_delta": -0.008023,
+          "redundancy_score": 1.0,
+          "fit_time_s": 0.0799
+        },
+        "SMOTE": {
+          "added_samples": 9,
+          "budget_fraction": 0.0552,
+          "f1_after": 0.755963,
+          "f1_delta": 0.02306,
+          "redundancy_score": 0.5735,
+          "fit_time_s": 0.1016
+        },
+        "Gaussian": {
+          "added_samples": 9,
+          "budget_fraction": 0.0552,
+          "f1_after": 0.761786,
+          "f1_delta": 0.028883,
+          "redundancy_score": 0.8051,
+          "fit_time_s": 0.0976
+        }
+      }
+    },
+    {
+      "dataset": "creditcard",
+      "seed": 42,
+      "n_train": 198608,
+      "n_val": 42559,
+      "n_features": 30,
+      "n_classes": 2,
+      "total_budget": 197946,
+      "minority_class": 1,
+      "baseline_val_f1": 0.928466,
+      "baseline_fit_time_s": 13.5094,
+      "drop_1_feature_delta": 0.0,
+      "headroom_to_1": 0.071534,
+      "augmentation_5pct_probes": {
+        "ROS": {
+          "added_samples": 9898,
+          "budget_fraction": 0.05,
+          "f1_after": 0.923888,
+          "f1_delta": -0.004577,
+          "redundancy_score": 1.0,
+          "fit_time_s": 12.5537
+        },
+        "SMOTE": {
+          "added_samples": 9898,
+          "budget_fraction": 0.05,
+          "f1_after": 0.921757,
+          "f1_delta": -0.006708,
+          "redundancy_score": 0.3301,
+          "fit_time_s": 19.5258
+        },
+        "Gaussian": {
+          "added_samples": 9898,
+          "budget_fraction": 0.05,
+          "f1_after": 0.92846,
+          "f1_delta": -6e-06,
+          "redundancy_score": 0.016,
+          "fit_time_s": 36.0299
+        }
+      }
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 42,
+      "n_train": 9480,
+      "n_val": 2031,
+      "n_features": 16,
+      "n_classes": 7,
+      "total_budget": 7894,
+      "minority_class": 1,
+      "baseline_val_f1": 0.930931,
+      "baseline_fit_time_s": 0.2892,
+      "drop_1_feature_delta": -0.001461,
+      "headroom_to_1": 0.069069,
+      "augmentation_5pct_probes": {
+        "ROS": {
+          "added_samples": 395,
+          "budget_fraction": 0.05,
+          "f1_after": 0.931044,
+          "f1_delta": 0.000113,
+          "redundancy_score": 1.0,
+          "fit_time_s": 0.2321
+        },
+        "SMOTE": {
+          "added_samples": 395,
+          "budget_fraction": 0.05,
+          "f1_after": 0.930264,
+          "f1_delta": -0.000666,
+          "redundancy_score": 0.4564,
+          "fit_time_s": 0.265
+        },
+        "Gaussian": {
+          "added_samples": 395,
+          "budget_fraction": 0.05,
+          "f1_after": 0.930238,
+          "f1_delta": -0.000693,
+          "redundancy_score": 0.3904,
+          "fit_time_s": 0.2657
+        }
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "weight": 0.0005,
+      "per_step_typical_penalty": 0.00078,
+      "per_step_max_penalty": 0.0015,
+      "cum_penalty_10steps": 0.00775,
+      "cum_max_20steps": 0.03,
+      "net_return_at_0.015_f1_gain": 0.00725,
+      "signal_to_penalty_ratio": 1.94
+    },
+    {
+      "weight": 0.001,
+      "per_step_typical_penalty": 0.00155,
+      "per_step_max_penalty": 0.003,
+      "cum_penalty_10steps": 0.0155,
+      "cum_max_20steps": 0.06,
+      "net_return_at_0.015_f1_gain": -0.0005,
+      "signal_to_penalty_ratio": 0.97
+    },
+    {
+      "weight": 0.002,
+      "per_step_typical_penalty": 0.0031,
+      "per_step_max_penalty": 0.006,
+      "cum_penalty_10steps": 0.031,
+      "cum_max_20steps": 0.12,
+      "net_return_at_0.015_f1_gain": -0.016,
+      "signal_to_penalty_ratio": 0.48
+    },
+    {
+      "weight": 0.005,
+      "per_step_typical_penalty": 0.00775,
+      "per_step_max_penalty": 0.015,
+      "cum_penalty_10steps": 0.0775,
+      "cum_max_20steps": 0.3,
+      "net_return_at_0.015_f1_gain": -0.0625,
+      "signal_to_penalty_ratio": 0.19
+    },
+    {
+      "weight": 0.01,
+      "per_step_typical_penalty": 0.0155,
+      "per_step_max_penalty": 0.03,
+      "cum_penalty_10steps": 0.155,
+      "cum_max_20steps": 0.6,
+      "net_return_at_0.015_f1_gain": -0.14,
+      "signal_to_penalty_ratio": 0.1
+    },
+    {
+      "weight": 0.02,
+      "per_step_typical_penalty": 0.031,
+      "per_step_max_penalty": 0.06,
+      "cum_penalty_10steps": 0.31,
+      "cum_max_20steps": 1.2,
+      "net_return_at_0.015_f1_gain": -0.295,
+      "signal_to_penalty_ratio": 0.05
+    }
+  ],
+  "phase2_episodes": [
+    {
+      "file": "episodes_dqn_diabetes_seed42.csv",
+      "episodes": 300,
+      "mean_length": 7.18,
+      "mean_return": -0.06244,
+      "mean_best_f1_gain": 0.01378,
+      "max_best_f1_gain": 0.05799
+    },
+    {
+      "file": "episodes_dqn_diabetes_seed43.csv",
+      "episodes": 300,
+      "mean_length": 8.34,
+      "mean_return": -0.04773,
+      "mean_best_f1_gain": 0.03109,
+      "max_best_f1_gain": 0.08923
+    },
+    {
+      "file": "episodes_dqn_diabetes_seed44.csv",
+      "episodes": 300,
+      "mean_length": 7.45,
+      "mean_return": -0.05415,
+      "mean_best_f1_gain": 0.01206,
+      "max_best_f1_gain": 0.06452
+    },
+    {
+      "file": "episodes_dqn_wdbc_seed42.csv",
+      "episodes": 300,
+      "mean_length": 8.69,
+      "mean_return": -0.00759,
+      "mean_best_f1_gain": 0.02176,
+      "max_best_f1_gain": 0.03891
+    },
+    {
+      "file": "episodes_dqn_wdbc_seed43.csv",
+      "episodes": 300,
+      "mean_length": 5.41,
+      "mean_return": -0.01557,
+      "mean_best_f1_gain": 0.00119,
+      "max_best_f1_gain": 0.01277
+    },
+    {
+      "file": "episodes_dqn_wdbc_seed44.csv",
+      "episodes": 300,
+      "mean_length": 9.25,
+      "mean_return": -0.00685,
+      "mean_best_f1_gain": 0.0254,
+      "max_best_f1_gain": 0.07824
+    }
+  ],
+  "recommendation": {
+    "keep_current_weights": true,
+    "current_weights": {
+      "feature": 0.001,
+      "sample": 0.001,
+      "redundancy": 0.001,
+      "time": 0.0
+    },
+    "time_scale": 1.0,
+    "rationale": [
+      "All penalty terms are normalized ratios in [0, 1] (selected_features/total_features, synthetic_count/total_budget, redundancy_score), making per-step penalties scale-invariant across WDBC (30 features, budget 102), Diabetes (8 features, budget 163), Dry Bean (16 features, budget 7,894), and Credit Card (30 features, budget 197,946).",
+      "At w = 0.001, typical 10-step cumulative penalty (~0.0155) stays comparable to or below realistic Macro-F1 gains (+0.01 to +0.05), acting as a tie-breaker rather than swamping F1 learning.",
+      "Higher weights (>= 0.005) accumulate 0.0775 to 0.3100 penalty over 10 steps, overwhelming the headroom available on high-baseline datasets like WDBC (0.9485), Dry Bean (0.9309), and Credit Card (0.9285).",
+      "W_TIME should remain 0.0 because wall-clock fit time is hardware- and load-dependent and varies by >1000x across datasets (~0.05s on WDBC/Diabetes vs ~57s on Credit Card with n_jobs=1), which would immediately saturate min(time/1.0, 1.0) at 1.0."
+    ]
+  }
+}

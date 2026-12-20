@@ -1,0 +1,5 @@
+dataset,seed,features,classes,total_samples,train_samples,val_samples,test_samples,majority_count_train,minority_count_train,imbalance_ratio,minority_share,normalized_entropy,effective_classes,severity,augmentation_budget,stratification_max_drift,nominal_5pct,nominal_10pct,nominal_20pct
+wdbc,42,30,2,569,398,85,86,250,148,1.684,0.372583,0.9526,1.878,low,102,0.003888,6,11,21
+diabetes,42,8,2,768,537,115,116,350,187,1.8657,0.348958,0.9331,1.8328,low,163,0.00449,9,17,33
+creditcard,42,30,2,283726,198608,42559,42559,198277,331,598.8436,0.001667,0.0178,1.0033,extreme,197946,1e-06,9898,19795,39590
+dry_bean,42,16,7,13543,9480,2031,2032,2482,366,6.7931,0.038544,0.9424,5.7735,moderate,7894,0.000366,395,790,1579

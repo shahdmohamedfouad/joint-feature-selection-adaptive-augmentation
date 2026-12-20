@@ -1,0 +1,59 @@
+{
+  "run_id": "dqn_wdbc_seed43",
+  "trajectory": [
+    {
+      "step": 0,
+      "val_macro_f1": 0.9621717846016911,
+      "selected_features": 30,
+      "synthetic_samples": 0,
+      "feature_action": null,
+      "augmentation_action": null,
+      "reward": 0.0
+    },
+    {
+      "step": 1,
+      "val_macro_f1": 0.9621717846016911,
+      "selected_features": 29,
+      "synthetic_samples": 21,
+      "feature_action": "Drop feature 5 (compactness_mean)",
+      "augmentation_action": "Augment class 1 with ROS (budget share 20%), adding 21 samples",
+      "reward": -0.002172549001307077
+    },
+    {
+      "step": 2,
+      "val_macro_f1": 0.9621717846016911,
+      "selected_features": 28,
+      "synthetic_samples": 27,
+      "feature_action": "Drop feature 18 (symmetry_se)",
+      "augmentation_action": "Augment class 1 with ROS (budget share 5%), adding 6 samples",
+      "reward": -0.0021980392014523454
+    },
+    {
+      "step": 3,
+      "val_macro_f1": 0.9621717846016911,
+      "selected_features": 27,
+      "synthetic_samples": 48,
+      "feature_action": "Drop feature 12 (perimeter_se)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 20%), adding 21 samples",
+      "reward": -0.002201655587098292
+    },
+    {
+      "step": 4,
+      "val_macro_f1": 0.9492234169653524,
+      "selected_features": 27,
+      "synthetic_samples": 69,
+      "feature_action": "No-op: keep the feature set unchanged",
+      "augmentation_action": "Augment class 1 with ROS (budget share 20%), adding 21 samples",
+      "reward": -0.015407319858382049
+    },
+    {
+      "step": 5,
+      "val_macro_f1": 0.9621717846016911,
+      "selected_features": 27,
+      "synthetic_samples": 75,
+      "feature_action": "No-op: keep the feature set unchanged",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 5%), adding 6 samples",
+      "reward": 0.010465179511681272
+    }
+  ]
+}

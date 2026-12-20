@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "diabetes": {
+      "n": 3,
+      "metrics": {
+        "test_macro_f1": {
+          "mean": 0.7101448497492747,
+          "std": 0.0337981757856208
+        },
+        "test_balanced_accuracy": {
+          "mean": 0.7045528455284553,
+          "std": 0.034100239881427796
+        },
+        "test_g_mean": {
+          "mean": 0.6910008222206377,
+          "std": 0.03873464562088965
+        },
+        "test_auc_pr": {
+          "mean": 0.6791975716501709,
+          "std": 0.043031054000183984
+        },
+        "baseline_test_macro_f1": {
+          "mean": 0.6968636951738644,
+          "std": 0.030734649538846845
+        },
+        "baseline_test_balanced_accuracy": {
+          "mean": 0.6890514905149052,
+          "std": 0.02894324167920739
+        },
+        "baseline_test_g_mean": {
+          "mean": 0.6678840376233786,
+          "std": 0.03126770290329055
+        },
+        "baseline_test_auc_pr": {
+          "mean": 0.6921505689290616,
+          "std": 0.059599410044196104
+        },
+        "val_macro_f1": {
+          "mean": 0.7648935520096858,
+          "std": 0.01601297418189325
+        },
+        "selected_features": {
+          "mean": 6.666666666666667,
+          "std": 1.5275252316519465
+        },
+        "synthetic_samples": {
+          "mean": 87.66666666666667,
+          "std": 67.17390366305455
+        },
+        "greedy_return": {
+          "mean": -0.008536866064790162,
+          "std": 0.014261207222822384
+        }
+      }
+    },
+    "wdbc": {
+      "n": 3,
+      "metrics": {
+        "test_macro_f1": {
+          "mean": 0.97511113121162,
+          "std": 0.02155570314336664
+        },
+        "test_balanced_accuracy": {
+          "mean": 0.9751157407407408,
+          "std": 0.021784178500831874
+        },
+        "test_g_mean": {
+          "mean": 0.9750302833434392,
+          "std": 0.021875773688000373
+        },
+        "test_auc_pr": {
+          "mean": 0.9884182780838683,
+          "std": 0.015575202084961591
+        },
+        "baseline_test_macro_f1": {
+          "mean": 0.9580594383018063,
+          "std": 0.019597529858444398
+        },
+        "baseline_test_balanced_accuracy": {
+          "mean": 0.9542824074074074,
+          "std": 0.022599102071489165
+        },
+        "baseline_test_g_mean": {
+          "mean": 0.9536035375233215,
+          "std": 0.023318944398149036
+        },
+        "baseline_test_auc_pr": {
+          "mean": 0.9885780973126472,
+          "std": 0.01441490960654289
+        },
+        "val_macro_f1": {
+          "mean": 0.953280031688271,
+          "std": 0.027218867840115867
+        },
+        "selected_features": {
+          "mean": 28.0,
+          "std": 2.6457513110645907
+        },
+        "synthetic_samples": {
+          "mean": 50.666666666666664,
+          "std": 51.00326786916044
+        },
+        "greedy_return": {
+          "mean": -0.01242640519518308,
+          "std": 0.007667625062581478
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "diabetes": {
+      "dqn_vs_baseline_f1_diff": 0.013281154575410459,
+      "dqn_vs_baseline_wins_ties_losses": [
+        2,
+        0,
+        1
+      ],
+      "dqn_vs_baseline_wilcoxon_p": 0.75,
+      "dqn_vs_random_f1_diff": 0.025543276893576234,
+      "dqn_vs_random_wins_ties_losses": [
+        2,
+        0,
+        1
+      ],
+      "dqn_vs_random_wilcoxon_p": 0.5,
+      "double_vs_vanilla_seed42": [
+        {
+          "seed": 42,
+          "double_dqn": 0.748917748917749,
+          "vanilla_dqn": 0.7057125360860816,
+          "diff": 0.04320521283166734
+        }
+      ]
+    },
+    "wdbc": {
+      "dqn_vs_baseline_f1_diff": 0.017051692909813676,
+      "dqn_vs_baseline_wins_ties_losses": [
+        2,
+        1,
+        0
+      ],
+      "dqn_vs_baseline_wilcoxon_p": 0.5,
+      "dqn_vs_random_f1_diff": 0.017051692909813676,
+      "dqn_vs_random_wins_ties_losses": [
+        2,
+        1,
+        0
+      ],
+      "dqn_vs_random_wilcoxon_p": 0.5,
+      "double_vs_vanilla_seed42": [
+        {
+          "seed": 42,
+          "double_dqn": 1.0,
+          "vanilla_dqn": 0.9874763361001893,
+          "diff": 0.012523663899810744
+        }
+      ]
+    }
+  }
+}

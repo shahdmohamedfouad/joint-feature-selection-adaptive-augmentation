@@ -1,0 +1,104 @@
+{
+  "run_id": "dqn_wdbc_seed44",
+  "trajectory": [
+    {
+      "step": 0,
+      "val_macro_f1": 0.9091464345701634,
+      "selected_features": 30,
+      "synthetic_samples": 0,
+      "feature_action": null,
+      "augmentation_action": null,
+      "reward": 0.0
+    },
+    {
+      "step": 1,
+      "val_macro_f1": 0.9091464345701634,
+      "selected_features": 29,
+      "synthetic_samples": 6,
+      "feature_action": "Drop feature 3 (area_mean)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 5%), adding 6 samples",
+      "reward": -0.0014962352751427717
+    },
+    {
+      "step": 2,
+      "val_macro_f1": 0.895320197044335,
+      "selected_features": 28,
+      "synthetic_samples": 12,
+      "feature_action": "Drop feature 6 (concavity_mean)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 5%), adding 6 samples",
+      "reward": -0.015446604632981229
+    },
+    {
+      "step": 3,
+      "val_macro_f1": 0.9091464345701634,
+      "selected_features": 27,
+      "synthetic_samples": 18,
+      "feature_action": "Drop feature 21 (texture_worst)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 5%), adding 6 samples",
+      "reward": 0.012211296049610977
+    },
+    {
+      "step": 4,
+      "val_macro_f1": 0.895320197044335,
+      "selected_features": 26,
+      "synthetic_samples": 29,
+      "feature_action": "Drop feature 19 (fractal_dimension_se)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 11 samples",
+      "reward": -0.015515828198528613
+    },
+    {
+      "step": 5,
+      "val_macro_f1": 0.9227272727272727,
+      "selected_features": 25,
+      "synthetic_samples": 50,
+      "feature_action": "Drop feature 0 (radius_mean)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 20%), adding 21 samples",
+      "reward": 0.02553727989994719
+    },
+    {
+      "step": 6,
+      "val_macro_f1": 0.9091464345701634,
+      "selected_features": 24,
+      "synthetic_samples": 56,
+      "feature_action": "Drop feature 25 (compactness_worst)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 5%), adding 6 samples",
+      "reward": -0.01549264644608185
+    },
+    {
+      "step": 7,
+      "val_macro_f1": 0.9091464345701634,
+      "selected_features": 25,
+      "synthetic_samples": 62,
+      "feature_action": "Restore feature 0 (radius_mean)",
+      "augmentation_action": "Augment class 1 with Gaussian (budget share 5%), adding 6 samples",
+      "reward": -0.0020201038428072577
+    },
+    {
+      "step": 8,
+      "val_macro_f1": 0.9227272727272727,
+      "selected_features": 24,
+      "synthetic_samples": 68,
+      "feature_action": "Drop feature 0 (radius_mean)",
+      "augmentation_action": "Augment class 1 with Gaussian (budget share 5%), adding 6 samples",
+      "reward": 0.011519909106089994
+    },
+    {
+      "step": 9,
+      "val_macro_f1": 0.9091464345701634,
+      "selected_features": 25,
+      "synthetic_samples": 89,
+      "feature_action": "Restore feature 0 (radius_mean)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 20%), adding 21 samples",
+      "reward": -0.015873827690879774
+    },
+    {
+      "step": 10,
+      "val_macro_f1": 0.9227272727272727,
+      "selected_features": 24,
+      "synthetic_samples": 89,
+      "feature_action": "Drop feature 0 (radius_mean)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": 0.01132118195667218
+    }
+  ]
+}

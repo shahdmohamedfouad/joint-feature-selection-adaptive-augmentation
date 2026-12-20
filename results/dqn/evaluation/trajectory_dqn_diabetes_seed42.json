@@ -1,0 +1,122 @@
+{
+  "run_id": "dqn_diabetes_seed42",
+  "trajectory": [
+    {
+      "step": 0,
+      "val_macro_f1": 0.7329032258064516,
+      "selected_features": 8,
+      "synthetic_samples": 0,
+      "feature_action": null,
+      "augmentation_action": null,
+      "reward": 0.0
+    },
+    {
+      "step": 1,
+      "val_macro_f1": 0.7204292061363065,
+      "selected_features": 7,
+      "synthetic_samples": 9,
+      "feature_action": "Drop feature 7 (age)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 5%), adding 9 samples",
+      "reward": -0.014082133633425845
+    },
+    {
+      "step": 2,
+      "val_macro_f1": 0.6818677173275212,
+      "selected_features": 6,
+      "synthetic_samples": 42,
+      "feature_action": "Drop feature 3 (skin)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 20%), adding 33 samples",
+      "reward": -0.040173443231474114
+    },
+    {
+      "step": 3,
+      "val_macro_f1": 0.7186888454011742,
+      "selected_features": 5,
+      "synthetic_samples": 75,
+      "feature_action": "Drop feature 6 (pedi)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 20%), adding 33 samples",
+      "reward": 0.035108169140320104
+    },
+    {
+      "step": 4,
+      "val_macro_f1": 0.6512580935988854,
+      "selected_features": 4,
+      "synthetic_samples": 92,
+      "feature_action": "Drop feature 0 (preg)",
+      "augmentation_action": "Augment class 1 with ROS (budget share 10%), adding 17 samples",
+      "reward": -0.06919177460570264
+    },
+    {
+      "step": 5,
+      "val_macro_f1": 0.7399870801033592,
+      "selected_features": 5,
+      "synthetic_samples": 125,
+      "feature_action": "Restore feature 7 (age)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 20%), adding 33 samples",
+      "reward": 0.08667470687441456
+    },
+    {
+      "step": 6,
+      "val_macro_f1": 0.7282608695652174,
+      "selected_features": 4,
+      "synthetic_samples": 158,
+      "feature_action": "Drop feature 4 (insu)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 20%), adding 33 samples",
+      "reward": -0.013827853150188387
+    },
+    {
+      "step": 7,
+      "val_macro_f1": 0.7578947368421053,
+      "selected_features": 5,
+      "synthetic_samples": 163,
+      "feature_action": "Restore feature 6 (pedi)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 5%), adding 5 samples",
+      "reward": 0.027370972404636033
+    },
+    {
+      "step": 8,
+      "val_macro_f1": 0.7444444444444445,
+      "selected_features": 4,
+      "synthetic_samples": 163,
+      "feature_action": "Drop feature 7 (age)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.015588187269912674
+    },
+    {
+      "step": 9,
+      "val_macro_f1": 0.7261904761904762,
+      "selected_features": 5,
+      "synthetic_samples": 163,
+      "feature_action": "Restore feature 0 (preg)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.02051686312622015
+    },
+    {
+      "step": 10,
+      "val_macro_f1": 0.7444444444444445,
+      "selected_features": 4,
+      "synthetic_samples": 163,
+      "feature_action": "Drop feature 0 (preg)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": 0.01611607338171645
+    },
+    {
+      "step": 11,
+      "val_macro_f1": 0.7261904761904762,
+      "selected_features": 5,
+      "synthetic_samples": 163,
+      "feature_action": "Restore feature 0 (preg)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.02051686312622015
+    },
+    {
+      "step": 12,
+      "val_macro_f1": 0.7444444444444445,
+      "selected_features": 4,
+      "synthetic_samples": 163,
+      "feature_action": "Drop feature 0 (preg)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": 0.01611607338171645
+    }
+  ]
+}

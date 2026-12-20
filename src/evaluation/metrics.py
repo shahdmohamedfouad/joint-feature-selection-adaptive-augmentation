@@ -6,44 +6,54 @@ from sklearn.metrics import (
     f1_score,
     balanced_accuracy_score,
     recall_score,
+    precision_score,
     average_precision_score,
-    precision_recall_curve,
-    auc
 )
 
 
-def calculate_g_mean(y_true, y_pred):
+def calculate_g_mean(y_true, y_pred, labels=None):
     """
     Calculate G-Mean for binary or multiclass classification.
 
     G-Mean = geometric mean of per-class recall values.
     """
 
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    eval_labels = np.unique(y_true) if labels is None else np.asarray(labels)
+
+    if len(eval_labels) == 0:
+        raise ValueError("G-Mean requires at least one class label.")
+
     recalls = recall_score(
         y_true,
         y_pred,
+        labels=eval_labels,
         average=None,
         zero_division=0
     )
 
-    # Avoid numerical issues when recall is zero.
-    g_mean = np.prod(recalls) ** (1.0 / len(recalls))
+    if np.any(recalls <= 0):
+        return 0.0
+
+    # Compute in log-space to avoid floating-point underflow for many classes.
+    g_mean = np.exp(np.mean(np.log(recalls)))
 
     return float(g_mean)
 
 
-def calculate_auc_pr(y_true, y_score):
+def calculate_auc_pr(y_true, y_score, labels=None):
     """
     Calculate Area Under the Precision-Recall Curve.
 
-    Binary: uses Average Precision.
-    Multiclass: uses macro Average Precision (one-vs-rest).
+    Binary: uses Average Precision for the positive class.
+    Multiclass: uses macro Average Precision (one-vs-rest across classes).
     """
 
     y_true = np.asarray(y_true)
     y_score = np.asarray(y_score)
 
-    classes = np.unique(y_true)
+    classes = np.unique(y_true) if labels is None else np.asarray(labels)
 
     if len(classes) < 2:
         raise ValueError("AUC-PR requires at least two classes.")
@@ -54,10 +64,14 @@ def calculate_auc_pr(y_true, y_score):
                 "1D y_score is supported only for binary classification."
             )
 
+        if y_score.shape[0] != len(y_true):
+            raise ValueError("y_score rows must match y_true length.")
+
         if not np.all(np.isfinite(y_score)):
             raise ValueError("y_score must contain finite values.")
 
-        return float(average_precision_score(y_true, y_score))
+        y_true_pos = (y_true == classes[1]).astype(int)
+        return float(average_precision_score(y_true_pos, y_score))
 
     if y_score.ndim != 2:
         raise ValueError("y_score must be a 1D or 2D array.")
@@ -74,8 +88,9 @@ def calculate_auc_pr(y_true, y_score):
         raise ValueError("y_score must contain finite values.")
 
     if len(classes) == 2:
+        y_true_pos = (y_true == classes[1]).astype(int)
         return float(
-            average_precision_score(y_true, y_score[:, 1])
+            average_precision_score(y_true_pos, y_score[:, 1])
         )
 
     # Multiclass: one-vs-rest Average Precision per class.
@@ -90,6 +105,58 @@ def calculate_auc_pr(y_true, y_score):
             average="macro"
         )
     )
+
+
+def calculate_per_class_metrics(y_true, y_pred, y_score=None, labels=None):
+    """
+    Calculate per-class precision, recall, F1, support, and optional AUC-PR.
+
+    Supports both binary and multiclass targets.
+    """
+
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    classes = np.unique(y_true) if labels is None else np.asarray(labels)
+
+    if y_score is not None:
+        y_score = np.asarray(y_score)
+        if y_score.ndim == 1:
+            if len(classes) != 2:
+                raise ValueError(
+                    "1D y_score is supported only for binary classification."
+                )
+            y_score = np.column_stack([1.0 - y_score, y_score])
+        elif y_score.ndim != 2 or y_score.shape != (len(y_true), len(classes)):
+            raise ValueError(
+                "y_score must have shape (len(y_true), len(classes))."
+            )
+
+    precisions = precision_score(
+        y_true, y_pred, labels=classes, average=None, zero_division=0
+    )
+    recalls = recall_score(
+        y_true, y_pred, labels=classes, average=None, zero_division=0
+    )
+    f1s = f1_score(
+        y_true, y_pred, labels=classes, average=None, zero_division=0
+    )
+
+    per_class = {}
+    for idx, cls in enumerate(classes):
+        y_bin = (y_true == cls).astype(int)
+        support = int(np.sum(y_bin))
+        ap = None
+        if y_score is not None and support > 0:
+            ap = float(average_precision_score(y_bin, y_score[:, idx]))
+        per_class[int(cls)] = {
+            "precision": float(precisions[idx]),
+            "recall": float(recalls[idx]),
+            "f1": float(f1s[idx]),
+            "support": support,
+            "auc_pr": ap,
+        }
+
+    return per_class
 
 
 def calculate_metrics(

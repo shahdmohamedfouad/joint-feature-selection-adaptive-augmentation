@@ -371,32 +371,30 @@ cp .env.example .env
 
 ## 17. Usage
 
-> The commands below describe the intended interface. Update the script names to match your actual entry points as they are finalized.
+Run all commands from the project root. See also [scripts/README.md](scripts/README.md) and [src/algorithms/README.md](src/algorithms/README.md).
 
-**Train the cooperative agents**
+**Train and evaluate the cooperative DQN agents**
 ```bash
-python scripts/train.py --config configs/dqn_cooperative.yaml --dataset pima
-python scripts/train.py --config configs/ppo_cooperative.yaml --dataset pima
+# Fast smoke test (light mode)
+python -m scripts.train_dqn --light --episodes 20 --datasets wdbc --seeds 42
+
+# Full-mode training (WDBC + Diabetes, seeds 42, 43, 44)
+python -m scripts.train_dqn --episodes 300 --datasets wdbc diabetes --seeds 42 43 44
+
+# Evaluate checkpoints & generate summary/figures
+python -m scripts.evaluate_dqn
+python -m scripts.summarize_dqn
+```
+
+**Train and evaluate the cooperative PPO agents**
+```bash
+python -m scripts.train_ppo --light --episodes 20 --datasets wdbc --seeds 42
+python -m scripts.train_ppo --episodes 300 --datasets wdbc diabetes --seeds 42 43 44
 ```
 
 **Run baselines**
 ```bash
-python scripts/run_baselines.py --dataset pima --cv-repeats 5
-```
-
-**Compare RL algorithms**
-```bash
-python scripts/compare_algorithms.py --dataset pima
-```
-
-**Generate XAI explanations for a trained policy**
-```bash
-python scripts/explain.py --checkpoint results/pima/ppo/best.pt
-```
-
-**Run ablation studies**
-```bash
-python scripts/run_ablations.py --config configs/ablation.yaml
+python -m scripts.run_baselines
 ```
 
 **Run the XAI demo (Member 6)**
@@ -408,7 +406,8 @@ Writes explained decisions to `logs/` and SHAP/LIME figures to `results/xai/`.
 
 **Run tests**
 ```bash
-pytest tests/ -v
+python -m pytest tests/test_dqn.py -v
+python -m pytest tests/ -v
 ```
 
 ---
@@ -493,7 +492,7 @@ agent:
 - [ ] Joint Gymnasium environment (state, actions, shared reward)
 - [ ] Feature Selection agent
 - [ ] Augmentation agent (SMOTE, ADASYN, Gaussian noise, latent-space)
-- [ ] DQN implementation
+- [x] DQN implementation
 - [ ] PPO implementation
 - [ ] Evaluation: cumulative reward, convergence, execution time, F1 / G-mean
 - [ ] XAI: SHAP integration

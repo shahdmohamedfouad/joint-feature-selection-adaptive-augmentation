@@ -1,0 +1,77 @@
+{
+  "run_id": "dqn_diabetes_seed43",
+  "trajectory": [
+    {
+      "step": 0,
+      "val_macro_f1": 0.7536255767963085,
+      "selected_features": 8,
+      "synthetic_samples": 0,
+      "feature_action": null,
+      "augmentation_action": null,
+      "reward": 0.0
+    },
+    {
+      "step": 1,
+      "val_macro_f1": 0.7346736980883323,
+      "selected_features": 8,
+      "synthetic_samples": 33,
+      "feature_action": "No-op: keep the feature set unchanged",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 20%), adding 33 samples",
+      "reward": -0.020730170463972093
+    },
+    {
+      "step": 2,
+      "val_macro_f1": 0.7832144906155234,
+      "selected_features": 8,
+      "synthetic_samples": 66,
+      "feature_action": "No-op: keep the feature set unchanged",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 20%), adding 33 samples",
+      "reward": 0.04651145218369214
+    },
+    {
+      "step": 3,
+      "val_macro_f1": 0.7455126628964839,
+      "selected_features": 8,
+      "synthetic_samples": 99,
+      "feature_action": "No-op: keep the feature set unchanged",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 20%), adding 33 samples",
+      "reward": -0.039935758500244195
+    },
+    {
+      "step": 4,
+      "val_macro_f1": 0.7585594315245479,
+      "selected_features": 7,
+      "synthetic_samples": 108,
+      "feature_action": "Drop feature 4 (insu)",
+      "augmentation_action": "Augment class 1 with Gaussian (budget share 5%), adding 9 samples",
+      "reward": 0.010870533899405281
+    },
+    {
+      "step": 5,
+      "val_macro_f1": 0.7689092516678724,
+      "selected_features": 6,
+      "synthetic_samples": 117,
+      "feature_action": "Drop feature 6 (pedi)",
+      "augmentation_action": "Augment class 1 with Gaussian (budget share 5%), adding 9 samples",
+      "reward": 0.008233916721077428
+    },
+    {
+      "step": 6,
+      "val_macro_f1": 0.7455126628964839,
+      "selected_features": 5,
+      "synthetic_samples": 126,
+      "feature_action": "Drop feature 5 (mass)",
+      "augmentation_action": "Augment class 1 with Gaussian (budget share 5%), adding 9 samples",
+      "reward": -0.025448515376649175
+    },
+    {
+      "step": 7,
+      "val_macro_f1": 0.7480730223123733,
+      "selected_features": 6,
+      "synthetic_samples": 159,
+      "feature_action": "Restore feature 5 (mass)",
+      "augmentation_action": "Augment class 1 with ROS (budget share 20%), adding 33 samples",
+      "reward": 0.00010915099597799357
+    }
+  ]
+}

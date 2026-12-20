@@ -1,4 +1,4 @@
-﻿# Phase 3 – Dataset Summary
+# Phase 3 – Dataset Summary
 
 ## 1. Credit Card Fraud Detection
 
@@ -30,9 +30,12 @@ Binary classification dataset for detecting fraudulent credit card transactions.
 | Test | 42,488 | 71 |
 
 ### Class Imbalance
-The dataset is highly imbalanced, with approximately 599 normal transactions for every fraudulent transaction in the training set.
+The dataset is highly imbalanced, with approximately 599 normal transactions for every fraudulent transaction in the training set (`imbalance_ratio = 598.844` overall; `minority_share = 0.0017`).
 
 The original class distribution is preserved. No pre-processing oversampling is applied to validation or test data. Imbalance-aware evaluation metrics will be used, including Macro-F1, Balanced Accuracy, G-Mean, and AUC-PR.
+
+- Training augmentation budget (`majority - minority`): **197,946**
+- Nominal per-step augmentation amounts (5% / 10% / 20%): **9,898 / 19,795 / 39,590**
 
 ---
 
@@ -78,6 +81,12 @@ Multiclass classification dataset for identifying seven types of dry beans using
 | HOROZ | 1,302 | 279 | 279 |
 | SEKER | 1,419 | 304 | 304 |
 | SIRA | 1,845 | 395 | 396 |
+
+### Class Imbalance
+Overall imbalance ratio between the largest (`DERMASON`, 3,546) and smallest (`BOMBAY`, 522) classes is **6.793** (`minority_share = 0.0385`, normalized Shannon entropy `0.9424`, effective classes `5.7735`).
+
+- Training augmentation budget across the 6 minority classes: **7,894** (`BARBUNYA`: 1,557; `BOMBAY`: 2,116; `CALI`: 1,341; `HOROZ`: 1,180; `SEKER`: 1,063; `SIRA`: 637; `DERMASON`: 0)
+- Nominal per-step augmentation amounts (5% / 10% / 20%): **395 / 790 / 1,579**
 
 ---
 
@@ -127,3 +136,12 @@ All Phase 3 processed files are stored separately under:
 `data/processed_phase3/`
 
 The existing Phase 2 processed datasets (WDBC and Pima Diabetes) under `data/processed/` remain unchanged.
+
+### Related Scripts & Analysis Artifacts
+
+- Dataset configuration registry: `configs/datasets.yaml`
+- Download / status utility: `python -m scripts.download_data --status`
+- Phase 3 preparation & verification: `python -m scripts.prepare_phase3_data --verify-only`
+- Class imbalance diagnostics: `python -m scripts.analyze_imbalance --out-dir results/phase3_analysis`
+- Reward weight review: `python -m scripts.review_reward_weights --out-json results/phase3_analysis/reward_review.json`
+- Detailed Phase 3 report: `docs/phase3_data_report.md`

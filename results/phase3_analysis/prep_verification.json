@@ -1,0 +1,188 @@
+[
+  {
+    "dataset": "creditcard",
+    "seed": 42,
+    "npz_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\creditcard_seed42.npz",
+    "json_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\creditcard_seed42.json",
+    "n_features": 30,
+    "n_classes": 2,
+    "shapes": {
+      "train": [
+        198608,
+        30
+      ],
+      "val": [
+        42559,
+        30
+      ],
+      "test": [
+        42559,
+        30
+      ]
+    },
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "max_abs_train_mean": 3.3815445319329324e-14,
+    "all_finite": true,
+    "metadata_present": true,
+    "action": "verified_existing"
+  },
+  {
+    "dataset": "creditcard",
+    "seed": 43,
+    "npz_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\creditcard_seed43.npz",
+    "json_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\creditcard_seed43.json",
+    "n_features": 30,
+    "n_classes": 2,
+    "shapes": {
+      "train": [
+        198608,
+        30
+      ],
+      "val": [
+        42559,
+        30
+      ],
+      "test": [
+        42559,
+        30
+      ]
+    },
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "max_abs_train_mean": 2.2268582513120984e-14,
+    "all_finite": true,
+    "metadata_present": true,
+    "action": "verified_existing"
+  },
+  {
+    "dataset": "creditcard",
+    "seed": 44,
+    "npz_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\creditcard_seed44.npz",
+    "json_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\creditcard_seed44.json",
+    "n_features": 30,
+    "n_classes": 2,
+    "shapes": {
+      "train": [
+        198608,
+        30
+      ],
+      "val": [
+        42559,
+        30
+      ],
+      "test": [
+        42559,
+        30
+      ]
+    },
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "max_abs_train_mean": 3.033456174203292e-14,
+    "all_finite": true,
+    "metadata_present": true,
+    "action": "verified_existing"
+  },
+  {
+    "dataset": "dry_bean",
+    "seed": 42,
+    "npz_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\dry_bean_seed42.npz",
+    "json_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\dry_bean_seed42.json",
+    "n_features": 16,
+    "n_classes": 7,
+    "shapes": {
+      "train": [
+        9480,
+        16
+      ],
+      "val": [
+        2031,
+        16
+      ],
+      "test": [
+        2032,
+        16
+      ]
+    },
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "max_abs_train_mean": 1.4212657890719952e-12,
+    "all_finite": true,
+    "metadata_present": true,
+    "action": "verified_existing"
+  },
+  {
+    "dataset": "dry_bean",
+    "seed": 43,
+    "npz_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\dry_bean_seed43.npz",
+    "json_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\dry_bean_seed43.json",
+    "n_features": 16,
+    "n_classes": 7,
+    "shapes": {
+      "train": [
+        9480,
+        16
+      ],
+      "val": [
+        2031,
+        16
+      ],
+      "test": [
+        2032,
+        16
+      ]
+    },
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "max_abs_train_mean": 3.153481870850297e-13,
+    "all_finite": true,
+    "metadata_present": true,
+    "action": "verified_existing"
+  },
+  {
+    "dataset": "dry_bean",
+    "seed": 44,
+    "npz_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\dry_bean_seed44.npz",
+    "json_path": "C:\\Uni\\Semester 7\\RL\\joint-feature-selection-adaptive-augmentation\\data\\processed_phase3\\dry_bean_seed44.json",
+    "n_features": 16,
+    "n_classes": 7,
+    "shapes": {
+      "train": [
+        9480,
+        16
+      ],
+      "val": [
+        2031,
+        16
+      ],
+      "test": [
+        2032,
+        16
+      ]
+    },
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "max_abs_train_mean": 2.7993153973928023e-13,
+    "all_finite": true,
+    "metadata_present": true,
+    "action": "verified_existing"
+  }
+]

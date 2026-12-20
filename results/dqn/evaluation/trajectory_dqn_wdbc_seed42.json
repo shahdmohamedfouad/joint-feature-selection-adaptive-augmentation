@@ -1,0 +1,140 @@
+{
+  "run_id": "dqn_wdbc_seed42",
+  "trajectory": [
+    {
+      "step": 0,
+      "val_macro_f1": 0.9484848484848485,
+      "selected_features": 30,
+      "synthetic_samples": 0,
+      "feature_action": null,
+      "augmentation_action": null,
+      "reward": 0.0
+    },
+    {
+      "step": 1,
+      "val_macro_f1": 0.9484848484848485,
+      "selected_features": 29,
+      "synthetic_samples": 21,
+      "feature_action": "Drop feature 21 (texture_worst)",
+      "augmentation_action": "Augment class 1 with Gaussian (budget share 20%), adding 21 samples",
+      "reward": -0.0019257681355436252
+    },
+    {
+      "step": 2,
+      "val_macro_f1": 0.9360806136261093,
+      "selected_features": 28,
+      "synthetic_samples": 32,
+      "feature_action": "Drop feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 11 samples",
+      "reward": -0.014383498767180437
+    },
+    {
+      "step": 3,
+      "val_macro_f1": 0.9360806136261093,
+      "selected_features": 29,
+      "synthetic_samples": 43,
+      "feature_action": "Restore feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 11 samples",
+      "reward": -0.0020595470660711166
+    },
+    {
+      "step": 4,
+      "val_macro_f1": 0.9492234169653524,
+      "selected_features": 28,
+      "synthetic_samples": 64,
+      "feature_action": "Drop feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 20%), adding 21 samples",
+      "reward": 0.01094679488679375
+    },
+    {
+      "step": 5,
+      "val_macro_f1": 0.9616483681756656,
+      "selected_features": 29,
+      "synthetic_samples": 75,
+      "feature_action": "Restore feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "Augment class 1 with SMOTE (budget share 10%), adding 11 samples",
+      "reward": 0.010080245941809965
+    },
+    {
+      "step": 6,
+      "val_macro_f1": 0.9369529743361519,
+      "selected_features": 28,
+      "synthetic_samples": 86,
+      "feature_action": "Drop feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 10%), adding 11 samples",
+      "reward": -0.02712695487948235
+    },
+    {
+      "step": 7,
+      "val_macro_f1": 0.9626373626373627,
+      "selected_features": 29,
+      "synthetic_samples": 97,
+      "feature_action": "Restore feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "Augment class 1 with ADASYN (budget share 10%), adding 11 samples",
+      "reward": 0.02313439341157751
+    },
+    {
+      "step": 8,
+      "val_macro_f1": 0.9616483681756656,
+      "selected_features": 28,
+      "synthetic_samples": 102,
+      "feature_action": "Drop feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "Augment class 1 with ROS (budget share 5%), adding 5 samples",
+      "reward": -0.003572697790996549
+    },
+    {
+      "step": 9,
+      "val_macro_f1": 0.9749410377358491,
+      "selected_features": 29,
+      "synthetic_samples": 102,
+      "feature_action": "Restore feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": 0.0106756328975507
+    },
+    {
+      "step": 10,
+      "val_macro_f1": 0.9616483681756656,
+      "selected_features": 28,
+      "synthetic_samples": 102,
+      "feature_action": "Drop feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.01587637288948295
+    },
+    {
+      "step": 11,
+      "val_macro_f1": 0.9749410377358491,
+      "selected_features": 29,
+      "synthetic_samples": 102,
+      "feature_action": "Restore feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": 0.0106756328975507
+    },
+    {
+      "step": 12,
+      "val_macro_f1": 0.9616483681756656,
+      "selected_features": 28,
+      "synthetic_samples": 102,
+      "feature_action": "Drop feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.01587637288948295
+    },
+    {
+      "step": 13,
+      "val_macro_f1": 0.9749410377358491,
+      "selected_features": 29,
+      "synthetic_samples": 102,
+      "feature_action": "Restore feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": 0.0106756328975507
+    },
+    {
+      "step": 14,
+      "val_macro_f1": 0.9616483681756656,
+      "selected_features": 28,
+      "synthetic_samples": 102,
+      "feature_action": "Drop feature 9 (fractal_dimension_mean)",
+      "augmentation_action": "No-op: add no synthetic samples",
+      "reward": -0.01587637288948295
+    }
+  ]
+}

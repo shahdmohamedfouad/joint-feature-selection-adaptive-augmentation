@@ -1,0 +1,29 @@
+{
+  "learner": "DQNLearner",
+  "name": "augmentation_agent",
+  "state_dim": 9,
+  "n_actions": 25,
+  "updates": 1559,
+  "total_steps": 1622,
+  "episode_count": 300,
+  "config": {
+    "hidden_sizes": [
+      64,
+      64
+    ],
+    "learning_rate": 0.0005,
+    "gamma": 0.99,
+    "batch_size": 64,
+    "buffer_capacity": 10000,
+    "warmup_steps": 64,
+    "train_freq": 1,
+    "target_update_freq": 100,
+    "tau": 1.0,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 1200,
+    "max_grad_norm": 10.0,
+    "double_dqn": true,
+    "seed": 1043
+  }
+}
