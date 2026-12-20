@@ -1,0 +1,1153 @@
+[
+  {
+    "baseline": "No Augmentation",
+    "seed": 42,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.930930665164837,
+      "balanced_accuracy": 0.9290153502911566,
+      "g_mean": 0.9279683886755913,
+      "auc_pr": 0.9694897009302846
+    },
+    "test": {
+      "macro_f1": 0.9294124905531407,
+      "balanced_accuracy": 0.9298793751840251,
+      "g_mean": 0.9289370138371436,
+      "auc_pr": 0.9694189677815853
+    },
+    "fit_time": 2.948876200011,
+    "total_time": 3.091102000005776
+  },
+  {
+    "baseline": "ROS",
+    "seed": 42,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "ROS",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9301643130216125,
+      "balanced_accuracy": 0.9288425337515982,
+      "g_mean": 0.9278868838892199,
+      "auc_pr": 0.9693406108146553
+    },
+    "test": {
+      "macro_f1": 0.9309383320835609,
+      "balanced_accuracy": 0.9314705428912317,
+      "g_mean": 0.9304826142548032,
+      "auc_pr": 0.9693853320643538
+    },
+    "fit_time": 3.5256242000032216,
+    "total_time": 3.6508077000034973
+  },
+  {
+    "baseline": "SMOTE",
+    "seed": 42,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "SMOTE",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9308239850977186,
+      "balanced_accuracy": 0.9306867729286835,
+      "g_mean": 0.9297268120783314,
+      "auc_pr": 0.9721079602565462
+    },
+    "test": {
+      "macro_f1": 0.9318405114368019,
+      "balanced_accuracy": 0.9335747995829939,
+      "g_mean": 0.9327267051923136,
+      "auc_pr": 0.9711135084832974
+    },
+    "fit_time": 4.795564400003059,
+    "total_time": 5.245304300013231
+  },
+  {
+    "baseline": "ADASYN",
+    "seed": 42,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "ADASYN",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.923354767295986,
+      "balanced_accuracy": 0.9261179890409009,
+      "g_mean": 0.9245894238062242,
+      "auc_pr": 0.9664013301360779
+    },
+    "test": {
+      "macro_f1": 0.9191163508548359,
+      "balanced_accuracy": 0.9238465206895787,
+      "g_mean": 0.922350629906823,
+      "auc_pr": 0.9641764025671007
+    },
+    "fit_time": 3.865202400018461,
+    "total_time": 8.62103740000748
+  },
+  {
+    "baseline": "Mutual Information",
+    "seed": 42,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 8,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": "MI",
+    "k_candidates": {
+      "4": 0.8047772955867953,
+      "8": 0.9150476502276194,
+      "12": 0.9137772668664723
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9150476502276194,
+      "balanced_accuracy": 0.9123870368829188,
+      "g_mean": 0.9107760445741097,
+      "auc_pr": 0.9591250839800175
+    },
+    "test": {
+      "macro_f1": 0.9171640118620598,
+      "balanced_accuracy": 0.9178393265816605,
+      "g_mean": 0.9167650133651374,
+      "auc_pr": 0.9590642434089007
+    },
+    "fit_time": 1.32381910001277,
+    "total_time": 6.058464499976253
+  },
+  {
+    "baseline": "RFE",
+    "seed": 42,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 8,
+    "feature_mask": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": "RFE",
+    "k_candidates": {
+      "4": 0.9160318028451756,
+      "8": 0.9219628766187843,
+      "12": 0.9196089390858743
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9219628766187843,
+      "balanced_accuracy": 0.9203682048600593,
+      "g_mean": 0.9189803554673314,
+      "auc_pr": 0.9598071445453128
+    },
+    "test": {
+      "macro_f1": 0.9253340539400068,
+      "balanced_accuracy": 0.9250514307693546,
+      "g_mean": 0.9240262975170647,
+      "auc_pr": 0.9648819071707445
+    },
+    "fit_time": 1.8816534000216052,
+    "total_time": 31.022502200008603
+  },
+  {
+    "baseline": "Select-then-Augment",
+    "seed": 42,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 8,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "SMOTE",
+    "selector": "MI",
+    "k_candidates": {
+      "4": 0.7993253273621544,
+      "8": 0.9101405302899399,
+      "12": 0.9078013010616777
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9101405302899399,
+      "balanced_accuracy": 0.9096900121487032,
+      "g_mean": 0.9079220537416668,
+      "auc_pr": 0.9527500375207489
+    },
+    "test": {
+      "macro_f1": 0.9101427352968512,
+      "balanced_accuracy": 0.9117440091890908,
+      "g_mean": 0.9103631606468185,
+      "auc_pr": 0.9585401295018926
+    },
+    "fit_time": 3.436906999995699,
+    "total_time": 13.105432500015013
+  },
+  {
+    "baseline": "No Augmentation",
+    "seed": 43,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9316295998074097,
+      "balanced_accuracy": 0.9289134186216428,
+      "g_mean": 0.928275678905826,
+      "auc_pr": 0.9730644191790375
+    },
+    "test": {
+      "macro_f1": 0.9353537659195742,
+      "balanced_accuracy": 0.9346155970601588,
+      "g_mean": 0.9338706861646608,
+      "auc_pr": 0.9763415700678537
+    },
+    "fit_time": 2.516346500022337,
+    "total_time": 2.6363412000064272
+  },
+  {
+    "baseline": "ROS",
+    "seed": 43,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "ROS",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9274791321308306,
+      "balanced_accuracy": 0.9244501639286862,
+      "g_mean": 0.923789351478676,
+      "auc_pr": 0.9748305090626757
+    },
+    "test": {
+      "macro_f1": 0.933867888071631,
+      "balanced_accuracy": 0.933521128264034,
+      "g_mean": 0.9326449435286687,
+      "auc_pr": 0.9741522072006544
+    },
+    "fit_time": 4.192131199990399,
+    "total_time": 4.405711400002474
+  },
+  {
+    "baseline": "SMOTE",
+    "seed": 43,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "SMOTE",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9293265925513247,
+      "balanced_accuracy": 0.9276743078345993,
+      "g_mean": 0.9271077374822848,
+      "auc_pr": 0.9728956671309034
+    },
+    "test": {
+      "macro_f1": 0.9336392442538178,
+      "balanced_accuracy": 0.933541548826882,
+      "g_mean": 0.9327099863654541,
+      "auc_pr": 0.9765075004922238
+    },
+    "fit_time": 4.596807299996726,
+    "total_time": 4.978475999989314
+  },
+  {
+    "baseline": "ADASYN",
+    "seed": 43,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "ADASYN",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9263737327806478,
+      "balanced_accuracy": 0.9274568066013007,
+      "g_mean": 0.9268677620127171,
+      "auc_pr": 0.9682044278583065
+    },
+    "test": {
+      "macro_f1": 0.9325855218954194,
+      "balanced_accuracy": 0.9352356849442016,
+      "g_mean": 0.934255263645969,
+      "auc_pr": 0.9756090830619684
+    },
+    "fit_time": 5.023427300009644,
+    "total_time": 10.550308200006839
+  },
+  {
+    "baseline": "Mutual Information",
+    "seed": 43,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 12,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": "MI",
+    "k_candidates": {
+      "4": 0.8148233632557131,
+      "8": 0.9126227621322819,
+      "12": 0.9136534731196285
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9136534731196285,
+      "balanced_accuracy": 0.909616749689208,
+      "g_mean": 0.9081516408332962,
+      "auc_pr": 0.953193986526741
+    },
+    "test": {
+      "macro_f1": 0.919579216127658,
+      "balanced_accuracy": 0.9173281450329197,
+      "g_mean": 0.9163066252890156,
+      "auc_pr": 0.9607685711115777
+    },
+    "fit_time": 2.084489900007611,
+    "total_time": 7.0123508000106085
+  },
+  {
+    "baseline": "RFE",
+    "seed": 43,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 12,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": "RFE",
+    "k_candidates": {
+      "4": 0.9127005177285236,
+      "8": 0.915404507154495,
+      "12": 0.9210895142567778
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9210895142567778,
+      "balanced_accuracy": 0.9178485115779701,
+      "g_mean": 0.9166538940389424,
+      "auc_pr": 0.9672695347527652
+    },
+    "test": {
+      "macro_f1": 0.9260681009116877,
+      "balanced_accuracy": 0.9247988667681332,
+      "g_mean": 0.9239542633928504,
+      "auc_pr": 0.9673758392816828
+    },
+    "fit_time": 1.9443759999994654,
+    "total_time": 32.95950749999611
+  },
+  {
+    "baseline": "Select-then-Augment",
+    "seed": 43,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 8,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "SMOTE",
+    "selector": "MI",
+    "k_candidates": {
+      "4": 0.8144009877347981,
+      "8": 0.9112159824839434,
+      "12": 0.9053511212898856
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9112159824839434,
+      "balanced_accuracy": 0.9091276890197123,
+      "g_mean": 0.9080233821446225,
+      "auc_pr": 0.9549265916418053
+    },
+    "test": {
+      "macro_f1": 0.9152996432789672,
+      "balanced_accuracy": 0.9157923092137951,
+      "g_mean": 0.9147301630398443,
+      "auc_pr": 0.96263470075396
+    },
+    "fit_time": 2.8488351999840233,
+    "total_time": 12.488276399992174
+  },
+  {
+    "baseline": "No Augmentation",
+    "seed": 44,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9344090263322057,
+      "balanced_accuracy": 0.9333348587331616,
+      "g_mean": 0.9323638724433763,
+      "auc_pr": 0.9739746977276443
+    },
+    "test": {
+      "macro_f1": 0.9365529326300562,
+      "balanced_accuracy": 0.9355539876467772,
+      "g_mean": 0.9345492639083428,
+      "auc_pr": 0.9795892020653184
+    },
+    "fit_time": 2.4701998000091407,
+    "total_time": 2.563912000012351
+  },
+  {
+    "baseline": "ROS",
+    "seed": 44,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "ROS",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.935214125598429,
+      "balanced_accuracy": 0.9339961931119714,
+      "g_mean": 0.9328437686828455,
+      "auc_pr": 0.9738452311364391
+    },
+    "test": {
+      "macro_f1": 0.9396340267396049,
+      "balanced_accuracy": 0.9387378205108013,
+      "g_mean": 0.9378678007265092,
+      "auc_pr": 0.979020325381079
+    },
+    "fit_time": 3.9383559999987483,
+    "total_time": 4.0670610000088345
+  },
+  {
+    "baseline": "SMOTE",
+    "seed": 44,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "SMOTE",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9311755795107258,
+      "balanced_accuracy": 0.9306762234011584,
+      "g_mean": 0.9297297354725977,
+      "auc_pr": 0.9732593981899502
+    },
+    "test": {
+      "macro_f1": 0.9391296805268006,
+      "balanced_accuracy": 0.9393710248284759,
+      "g_mean": 0.9386685515977211,
+      "auc_pr": 0.9785193922411972
+    },
+    "fit_time": 5.6233179999981076,
+    "total_time": 6.143319900002098
+  },
+  {
+    "baseline": "ADASYN",
+    "seed": 44,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 16,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "samples_added": 5778,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 366,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "ADASYN",
+    "selector": null,
+    "k_candidates": null,
+    "skipped_classes": {
+      "1": "no row of the class has a neighbour from another class (ADASYN has no hard region to focus on)"
+    },
+    "val": {
+      "macro_f1": 0.9281251252873056,
+      "balanced_accuracy": 0.9320512649187295,
+      "g_mean": 0.9308069787610905,
+      "auc_pr": 0.9727887944876416
+    },
+    "test": {
+      "macro_f1": 0.9333654982565227,
+      "balanced_accuracy": 0.9364130656138038,
+      "g_mean": 0.9354334460460045,
+      "auc_pr": 0.9768510003618328
+    },
+    "fit_time": 5.679147099988768,
+    "total_time": 12.987654399999883
+  },
+  {
+    "baseline": "Mutual Information",
+    "seed": 44,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 8,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": "MI",
+    "k_candidates": {
+      "4": 0.8185790421970802,
+      "8": 0.9123470613592428,
+      "12": 0.9091353734647329
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9123470613592428,
+      "balanced_accuracy": 0.9093589900837593,
+      "g_mean": 0.9073670986292498,
+      "auc_pr": 0.959209728201844
+    },
+    "test": {
+      "macro_f1": 0.9288291531145457,
+      "balanced_accuracy": 0.9274739007917,
+      "g_mean": 0.9264593631964021,
+      "auc_pr": 0.9682273871722843
+    },
+    "fit_time": 1.4061326000082772,
+    "total_time": 7.520705600007204
+  },
+  {
+    "baseline": "RFE",
+    "seed": 44,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 8,
+    "feature_mask": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "samples_added": 0,
+    "train_class_counts": {
+      "0": 925,
+      "1": 366,
+      "2": 1141,
+      "3": 2482,
+      "4": 1302,
+      "5": 1419,
+      "6": 1845
+    },
+    "augmentation_method": null,
+    "selector": "RFE",
+    "k_candidates": {
+      "4": 0.9053467794566804,
+      "8": 0.9204171925329385,
+      "12": 0.9198080587465916
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9204171925329385,
+      "balanced_accuracy": 0.9182649628949008,
+      "g_mean": 0.916859307963592,
+      "auc_pr": 0.9671446480597964
+    },
+    "test": {
+      "macro_f1": 0.9359542518973749,
+      "balanced_accuracy": 0.9355642620125832,
+      "g_mean": 0.9347958458109682,
+      "auc_pr": 0.9725641536247728
+    },
+    "fit_time": 1.298974499979522,
+    "total_time": 32.31252350000432
+  },
+  {
+    "baseline": "Select-then-Augment",
+    "seed": 44,
+    "light_mode": false,
+    "n_features": 16,
+    "selected_features": 8,
+    "feature_mask": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "samples_added": 7894,
+    "train_class_counts": {
+      "0": 2482,
+      "1": 2482,
+      "2": 2482,
+      "3": 2482,
+      "4": 2482,
+      "5": 2482,
+      "6": 2482
+    },
+    "augmentation_method": "SMOTE",
+    "selector": "MI",
+    "k_candidates": {
+      "4": 0.8198397232300116,
+      "8": 0.9131525499874196,
+      "12": 0.9085356391137939
+    },
+    "skipped_classes": {},
+    "val": {
+      "macro_f1": 0.9131525499874196,
+      "balanced_accuracy": 0.9132045888473995,
+      "g_mean": 0.9116370476937156,
+      "auc_pr": 0.9576700194939828
+    },
+    "test": {
+      "macro_f1": 0.9302692489002732,
+      "balanced_accuracy": 0.931439390477972,
+      "g_mean": 0.9304293182746247,
+      "auc_pr": 0.9649713934937084
+    },
+    "fit_time": 2.3395278000098187,
+    "total_time": 9.912934499996481
+  }
+]
