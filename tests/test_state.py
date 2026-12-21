@@ -268,10 +268,8 @@ def test_augmentation_state_at_reset_and_after_a_step():
 
     assert aug[-1] == 1.0                       # full budget
 
-    # XAI integrated (Member 6): weak-region block holds the real scores.
-    from src.xai.shap_explainer import weak_region_fn
-    assert np.allclose(aug[3 * C:4 * C],
-                       weak_region_fn(env.y_val, env.y_prob, env.classes), atol=1e-6)
+    # No XAI supplied -> weak-region block is zeros.
+    assert not aug[3 * C:4 * C].any()
 
     # ROS (action 7 = class 0, ROS, 12 rows). Budget 115 -> 103.
     states, *_ = env.step({"feature_agent": env.n_features,
