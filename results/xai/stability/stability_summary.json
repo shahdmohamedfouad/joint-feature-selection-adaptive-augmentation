@@ -1,0 +1,50 @@
+{
+  "creditcard": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "mean_macro_f1": 0.9341021063958166,
+    "std_macro_f1": 0.020790488508457362,
+    "mean_within_run_shap_spearman": 0.582350760103819,
+    "mean_pairwise_top5_overlap_before": 0.5873015873015872,
+    "mean_pairwise_top5_overlap_after": 0.5873015873015872,
+    "number_of_seed_pairs": 3
+  },
+  "diabetes": {
+    "seeds": [
+      42
+    ],
+    "mean_macro_f1": 0.6665009528544203,
+    "std_macro_f1": 0.0,
+    "mean_within_run_shap_spearman": 0.09523809523809526,
+    "mean_pairwise_top5_overlap_before": null,
+    "mean_pairwise_top5_overlap_after": null,
+    "number_of_seed_pairs": 0
+  },
+  "dry_bean": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "mean_macro_f1": 0.9239893901809503,
+    "std_macro_f1": 0.005322499031453743,
+    "mean_within_run_shap_spearman": 0.3892156862745098,
+    "mean_pairwise_top5_overlap_before": 0.3888888888888889,
+    "mean_pairwise_top5_overlap_after": 0.2632275132275132,
+    "number_of_seed_pairs": 3
+  },
+  "wdbc": {
+    "seeds": [
+      42
+    ],
+    "mean_macro_f1": 0.9238351254480286,
+    "std_macro_f1": 0.0,
+    "mean_within_run_shap_spearman": 0.3503893214682981,
+    "mean_pairwise_top5_overlap_before": null,
+    "mean_pairwise_top5_overlap_after": null,
+    "number_of_seed_pairs": 0
+  }
+}

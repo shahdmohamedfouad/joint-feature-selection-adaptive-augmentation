@@ -1,0 +1,170 @@
+{
+  "run_id": "xai_demo_creditcard_seed43",
+  "dataset": "creditcard",
+  "seed": 43,
+  "mode": "light",
+  "steps": 3,
+  "final_macro_f1": 0.9504784040228456,
+  "selected_features": 27,
+  "synthetic_samples": 7868,
+  "shap_cache": {
+    "computations": 4,
+    "hits": 0
+  },
+  "shap_comparison": {
+    "spearman_rank_correlation": 0.6600667408231368,
+    "top_k_overlap": 0.8,
+    "top_before": [
+      "V14",
+      "V17",
+      "V10",
+      "V12",
+      "V4"
+    ],
+    "top_after": [
+      "V14",
+      "V10",
+      "V11",
+      "V4",
+      "V17"
+    ],
+    "gained_importance": [
+      {
+        "feature": "V14",
+        "delta": 0.17677601300426132
+      },
+      {
+        "feature": "V10",
+        "delta": 0.07701177814558166
+      },
+      {
+        "feature": "V11",
+        "delta": 0.06216716755273868
+      },
+      {
+        "feature": "V4",
+        "delta": 0.051284356289732824
+      },
+      {
+        "feature": "V17",
+        "delta": 0.025802644951270957
+      }
+    ],
+    "lost_importance": [
+      {
+        "feature": "V12",
+        "delta": -0.007211513403284892
+      },
+      {
+        "feature": "V20",
+        "delta": -0.0006375342039347674
+      },
+      {
+        "feature": "V15",
+        "delta": -0.0004580308977850077
+      }
+    ]
+  },
+  "lime_misclassified": [
+    {
+      "explained_class": "0",
+      "predicted_class": "1",
+      "probabilities": [
+        0.3,
+        0.7
+      ],
+      "local_model_r2": 0.3666628254876998,
+      "weights": [
+        {
+          "rule": "V14 <= -2.50",
+          "weight": -0.3155730705721539
+        },
+        {
+          "rule": "V10 <= -1.62",
+          "weight": -0.11529447475673651
+        },
+        {
+          "rule": "Amount > 0.01",
+          "weight": 0.06856846623359922
+        },
+        {
+          "rule": "V9 > 0.36",
+          "weight": 0.059298351125774265
+        },
+        {
+          "rule": "V17 > 0.42",
+          "weight": 0.05000920501424924
+        }
+      ],
+      "validation_row": 103,
+      "true_class": "0"
+    },
+    {
+      "explained_class": "0",
+      "predicted_class": "1",
+      "probabilities": [
+        0.2,
+        0.8
+      ],
+      "local_model_r2": 0.4537147149325099,
+      "weights": [
+        {
+          "rule": "V14 <= -2.50",
+          "weight": -0.29661284879712463
+        },
+        {
+          "rule": "Amount <= -0.34",
+          "weight": -0.20508250882580867
+        },
+        {
+          "rule": "V10 <= -1.62",
+          "weight": -0.09158455929693098
+        },
+        {
+          "rule": "V4 > 1.62",
+          "weight": -0.056266446368860135
+        },
+        {
+          "rule": "V17 > 0.42",
+          "weight": 0.04126617919466546
+        }
+      ],
+      "validation_row": 487,
+      "true_class": "0"
+    },
+    {
+      "explained_class": "1",
+      "predicted_class": "0",
+      "probabilities": [
+        1.0,
+        0.0
+      ],
+      "local_model_r2": 0.0548558435772335,
+      "weights": [
+        {
+          "rule": "-0.27 < Amount <= 0.01",
+          "weight": -0.09304211095538571
+        },
+        {
+          "rule": "-2.50 < V14 <= -0.29",
+          "weight": -0.0787058148025506
+        },
+        {
+          "rule": "-0.91 < Time <= -0.28",
+          "weight": -0.04127072951722769
+        },
+        {
+          "rule": "V6 > 0.15",
+          "weight": -0.04054414181835664
+        },
+        {
+          "rule": "-0.66 < V24 <= 0.02",
+          "weight": -0.025860772506801067
+        }
+      ],
+      "validation_row": 544,
+      "true_class": "1"
+    }
+  ],
+  "decision_log": "logs\\xai_demo_creditcard_seed43_decisions.jsonl"
+}

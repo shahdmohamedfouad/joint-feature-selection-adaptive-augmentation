@@ -1,0 +1,193 @@
+{
+  "run_id": "xai_demo_dry_bean_seed43",
+  "dataset": "dry_bean",
+  "seed": 43,
+  "mode": "light",
+  "steps": 3,
+  "final_macro_f1": 0.9201875147014736,
+  "selected_features": 13,
+  "synthetic_samples": 2589,
+  "shap_cache": {
+    "computations": 4,
+    "hits": 0
+  },
+  "shap_comparison": {
+    "spearman_rank_correlation": 0.5882352941176471,
+    "top_k_overlap": 0.6,
+    "top_before": [
+      "Perimeter",
+      "ShapeFactor1",
+      "Area",
+      "MinorAxisLength",
+      "Compactness"
+    ],
+    "top_after": [
+      "EquivDiameter",
+      "Perimeter",
+      "Area",
+      "ShapeFactor3",
+      "ShapeFactor1"
+    ],
+    "gained_importance": [
+      {
+        "feature": "EquivDiameter",
+        "delta": 0.1582423012632919
+      },
+      {
+        "feature": "Eccentricity",
+        "delta": 0.06168618382792726
+      },
+      {
+        "feature": "AspectRation",
+        "delta": 0.0537602441817993
+      },
+      {
+        "feature": "Area",
+        "delta": 0.0472652737198071
+      },
+      {
+        "feature": "roundness",
+        "delta": 0.04494401373028373
+      }
+    ],
+    "lost_importance": [
+      {
+        "feature": "Compactness",
+        "delta": -0.19587099548264775
+      },
+      {
+        "feature": "ConvexArea",
+        "delta": -0.15211218350878192
+      },
+      {
+        "feature": "ShapeFactor1",
+        "delta": -0.05885336810147149
+      },
+      {
+        "feature": "MinorAxisLength",
+        "delta": -0.045212357090075234
+      },
+      {
+        "feature": "Extent",
+        "delta": -0.020666788295097376
+      }
+    ]
+  },
+  "lime_misclassified": [
+    {
+      "explained_class": "5",
+      "predicted_class": "6",
+      "probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_model_r2": 0.10134069172027937,
+      "weights": [
+        {
+          "rule": "ShapeFactor3 <= -0.52",
+          "weight": -0.0652623097781724
+        },
+        {
+          "rule": "AspectRation > 0.38",
+          "weight": -0.05104905140714015
+        },
+        {
+          "rule": "Eccentricity > 0.57",
+          "weight": -0.04936335275854509
+        },
+        {
+          "rule": "-0.89 < roundness <= 0.06",
+          "weight": -0.03435346747347476
+        },
+        {
+          "rule": "-0.23 < ShapeFactor4 <= 0.31",
+          "weight": -0.025353379175230516
+        }
+      ],
+      "validation_row": 5,
+      "true_class": "5"
+    },
+    {
+      "explained_class": "3",
+      "predicted_class": "6",
+      "probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.2,
+        0.7
+      ],
+      "local_model_r2": 0.01856602360347326,
+      "weights": [
+        {
+          "rule": "-0.56 < EquivDiameter <= -0.15",
+          "weight": 0.03391610696130097
+        },
+        {
+          "rule": "-0.89 < roundness <= 0.06",
+          "weight": -0.02565484269926113
+        },
+        {
+          "rule": "-0.72 < MajorAxisLength <= -0.14",
+          "weight": 0.019714550609434677
+        },
+        {
+          "rule": "Solidity <= -0.52",
+          "weight": -0.01658979246821357
+        },
+        {
+          "rule": "ShapeFactor4 <= -0.23",
+          "weight": 0.014568326791939102
+        }
+      ],
+      "validation_row": 9,
+      "true_class": "3"
+    },
+    {
+      "explained_class": "6",
+      "predicted_class": "3",
+      "probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.6,
+        0.0,
+        0.0,
+        0.4
+      ],
+      "local_model_r2": 0.1354673800270505,
+      "weights": [
+        {
+          "rule": "ShapeFactor3 > 0.54",
+          "weight": -0.09598798917977144
+        },
+        {
+          "rule": "-0.64 < Perimeter <= -0.17",
+          "weight": 0.07405189158974307
+        },
+        {
+          "rule": "EquivDiameter <= -0.56",
+          "weight": 0.04911289138649786
+        },
+        {
+          "rule": "Eccentricity <= -0.39",
+          "weight": -0.0452702058268463
+        },
+        {
+          "rule": "-0.49 < MinorAxisLength <= -0.13",
+          "weight": 0.03964032599097094
+        }
+      ],
+      "validation_row": 24,
+      "true_class": "6"
+    }
+  ],
+  "decision_log": "logs\\xai_demo_dry_bean_seed43_decisions.jsonl"
+}

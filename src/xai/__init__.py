@@ -11,3 +11,8 @@ from src.xai.explanation_manager import (
     explain_augmentation_decision,
     explain_feature_decision,
 )
+from src.xai.counterfactual import (
+    explain_action_counterfactual,
+    explain_feature_counterfactual,
+    explain_augmentation_counterfactual,
+)
