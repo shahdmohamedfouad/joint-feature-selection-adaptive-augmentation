@@ -1,7 +1,7 @@
 dataset,comparison,mean_diff,seeds,wins,ties,losses
 diabetes,mappo - aug_only,0.004147660318546409,1,1,0,0
 diabetes,mappo - fs_only,0.016490679788020324,1,1,0,0
-diabetes,mappo - ppo,0.016490679788020324,1,1,0,0
+diabetes,mappo - ppo,0.0007985752852193162,3,2,0,1
 diabetes,mappo - single,0.016490679788020324,1,1,0,0
 diabetes,ppo - aug_only,-0.012343019469473915,1,0,0,1
 diabetes,ppo - fs_only,0.0,1,0,1,0
