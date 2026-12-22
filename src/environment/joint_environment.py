@@ -33,7 +33,8 @@ class FeatureAugmentationEnv(gym.Env):
         y_val,
         light_mode=False,
         use_xai=True,
-        xai_refresh_interval=3
+        xai_refresh_interval=3,
+        rf_n_jobs=1
     ):
 
         super().__init__()
@@ -85,6 +86,7 @@ class FeatureAugmentationEnv(gym.Env):
         self.min_features = config.MIN_FEATURES
         self.min_improvement = config.MIN_IMPROVEMENT
         self.random_seed = config.RANDOM_SEED
+        self.rf_n_jobs = int(rf_n_jobs)
 
         if not 1 <= self.min_features <= self.n_features:
 
@@ -536,7 +538,7 @@ class FeatureAugmentationEnv(gym.Env):
 
             random_state=self.random_seed,
 
-            n_jobs=1
+            n_jobs=self.rf_n_jobs
 
         )
 

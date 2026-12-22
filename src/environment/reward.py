@@ -120,11 +120,13 @@ def _safe_ratio(numerator, denominator):
 _reference_cache = {}
 
 
-def _reference_distance(X_original):
+def _reference_distance(X_original, max_reference_rows=20000):
     """
     Typical spacing of the original training data: the median distance
     from each original row to its nearest *other* original row.
     Cached because the original training data never changes in a run.
+    For very large datasets (> max_reference_rows), deterministically
+    subsamples rows so nearest-neighbor queries remain tractable.
     """
 
     key = (id(X_original), X_original.shape,
@@ -133,8 +135,16 @@ def _reference_distance(X_original):
     if key in _reference_cache:
         return _reference_cache[key]
 
-    nn = NearestNeighbors(n_neighbors=2).fit(X_original)
-    distances, _ = nn.kneighbors(X_original)
+    X_ref = X_original
+    n_jobs = 1
+    if len(X_original) > max_reference_rows:
+        rng = np.random.default_rng(42)
+        idx = np.sort(rng.choice(len(X_original), size=max_reference_rows, replace=False))
+        X_ref = X_original[idx]
+        n_jobs = -1
+
+    nn = NearestNeighbors(n_neighbors=2, n_jobs=n_jobs).fit(X_ref)
+    distances, _ = nn.kneighbors(X_ref)
     nearest_other = distances[:, 1]
 
     positive = nearest_other[nearest_other > 0]
@@ -190,7 +200,15 @@ def redundancy_fn(X_original, X_added_all):
 
     reference = _reference_distance(X_original)
 
-    nn = NearestNeighbors(n_neighbors=1).fit(X_original)
+    X_ref = X_original
+    n_jobs = 1
+    if len(X_original) > 20000:
+        rng = np.random.default_rng(42)
+        idx = np.sort(rng.choice(len(X_original), size=20000, replace=False))
+        X_ref = X_original[idx]
+        n_jobs = -1
+
+    nn = NearestNeighbors(n_neighbors=1, n_jobs=n_jobs).fit(X_ref)
     distances, _ = nn.kneighbors(X_added_all)
     distances = distances[:, 0]
 

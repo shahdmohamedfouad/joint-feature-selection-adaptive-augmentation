@@ -1,0 +1,5 @@
+{
+  "learner": "QMIXAgentAdapter",
+  "agent_key": "augmentation_agent",
+  "qmix_checkpoint": "qmix"
+}

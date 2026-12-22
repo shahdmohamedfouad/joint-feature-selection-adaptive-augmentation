@@ -1,0 +1,35 @@
+{
+  "learner": "QMIXLearner",
+  "name": "qmix",
+  "feature_state_dim": 18,
+  "n_feature_actions": 9,
+  "aug_state_dim": 7,
+  "n_aug_actions": 25,
+  "global_state_dim": 25,
+  "updates": 944,
+  "total_steps": 1007,
+  "episode_count": 150,
+  "config": {
+    "hidden_sizes": [
+      128,
+      64
+    ],
+    "mixing_embed_dim": 32,
+    "hypernet_layers": 2,
+    "hypernet_embed": 64,
+    "learning_rate": 0.0005,
+    "gamma": 0.99,
+    "batch_size": 64,
+    "buffer_capacity": 10000,
+    "warmup_steps": 64,
+    "train_freq": 1,
+    "target_update_freq": 1,
+    "tau": 0.05,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 600,
+    "max_grad_norm": 10.0,
+    "double_q": true,
+    "seed": 44
+  }
+}

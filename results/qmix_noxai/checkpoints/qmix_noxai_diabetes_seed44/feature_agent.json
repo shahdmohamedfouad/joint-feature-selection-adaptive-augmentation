@@ -1,0 +1,8 @@
+{
+  "learner": "QMIXAgentAdapter",
+  "agent_key": "feature_agent",
+  "qmix_checkpoint": "qmix",
+  "no_xai_stripped": true,
+  "n_features": 8,
+  "n_classes": 2
+}

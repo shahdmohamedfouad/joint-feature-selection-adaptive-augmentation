@@ -18,6 +18,7 @@ For every dataset / seed it writes, under ``--out`` (default results/dqn):
 """
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import csv
 import json
 import os
@@ -40,7 +41,10 @@ def parse_args():
     p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     p.add_argument("--episodes", type=int, default=300)
     p.add_argument("--light", action="store_true", help="light mode (fast)")
-    p.add_argument("--no-xai", action="store_true", help="zero XAI state blocks")
+    p.add_argument("--no-xai", action="store_true",
+                   help="No-XAI-State ablation (use_xai=False and strip XAI blocks)")
+    p.add_argument("--zero-xai", action="store_true",
+                   help="zero XAI state blocks instead of stripping them")
     p.add_argument("--random", action="store_true",
                    help="use the random masked learner (sanity floor)")
     p.add_argument("--lr", type=float, default=5e-4)
@@ -49,6 +53,8 @@ def parse_args():
     p.add_argument("--buffer-size", type=int, default=10000)
     p.add_argument("--warmup", type=int, default=64)
     p.add_argument("--target-update", type=int, default=100)
+    p.add_argument("--tau", type=float, default=1.0)
+    p.add_argument("--hidden-sizes", type=int, nargs="+", default=[64, 64])
     p.add_argument("--eps-start", type=float, default=1.0)
     p.add_argument("--eps-end", type=float, default=0.05)
     p.add_argument("--eps-decay", type=int, default=1200)
@@ -56,6 +62,12 @@ def parse_args():
                    help="use Double DQN target action selection (default)")
     p.add_argument("--vanilla-dqn", action="store_true",
                    help="disable Double DQN (standard DQN target max)")
+    p.add_argument("--rf-n-jobs", type=int, default=1,
+                   help="RandomForest n_jobs inside the environment")
+    p.add_argument("--max-train-rows", type=int, default=0,
+                   help="optional cap on majority rows for huge datasets (0 = full)")
+    p.add_argument("--workers", type=int, default=1,
+                   help="parallel worker processes across (dataset, seed) runs")
     p.add_argument("--log-observations", action="store_true",
                    help="also store states and masks in the transition log (big)")
     p.add_argument("--out", default=os.path.join("results", "dqn"))
@@ -82,37 +94,80 @@ def make_learners(args, env, seed):
         return RandomMaskedLearner(seed), RandomMaskedLearner(seed + 1000)
 
     from src.algorithms.dqn import DQNConfig, DQNLearner
+    from src.algorithms.no_xai import NoXAILearnerAdapter, no_xai_state_dims
+
+    strip_xai = bool(args.no_xai and not args.zero_xai)
+    if strip_xai:
+        f_dim, a_dim = no_xai_state_dims(env.n_features, env.n_classes)
+    else:
+        f_dim, a_dim = env.feature_state_dim, env.augmentation_state_dim
 
     def cfg(s):
         return DQNConfig(
             seed=s,
+            hidden_sizes=tuple(args.hidden_sizes),
             learning_rate=args.lr,
             gamma=args.gamma,
             batch_size=args.batch_size,
             buffer_capacity=args.buffer_size,
             warmup_steps=args.warmup,
             target_update_freq=args.target_update,
+            tau=args.tau,
             epsilon_start=args.eps_start,
             epsilon_end=args.eps_end,
             epsilon_decay_steps=args.eps_decay,
             double_dqn=not args.vanilla_dqn,
         )
 
-    return (
-        DQNLearner(env.feature_state_dim, env.n_feature_actions,
-                   cfg(seed), "feature_agent"),
-        DQNLearner(env.augmentation_state_dim, env.n_augmentation_actions,
-                   cfg(seed + 1000), "augmentation_agent"),
-    )
+    fl = DQNLearner(f_dim, env.n_feature_actions, cfg(seed), "feature_agent")
+    al = DQNLearner(a_dim, env.n_augmentation_actions, cfg(seed + 1000), "augmentation_agent")
+
+    if strip_xai:
+        fl = NoXAILearnerAdapter(fl, "feature_agent", env.n_features, env.n_classes)
+        al = NoXAILearnerAdapter(al, "augmentation_agent", env.n_features, env.n_classes)
+
+    return fl, al
+
+
+def _maybe_subsample_env_data(X, y, max_rows, seed):
+    """Retain all minority rows and cap majority rows when max_rows > 0."""
+
+    if not max_rows or len(y) <= max_rows:
+        return X, y
+
+    classes, counts = np.unique(y, return_counts=True)
+    majority_class = classes[int(np.argmax(counts))]
+    rng = np.random.default_rng(seed)
+
+    keep_parts = [np.flatnonzero(y != majority_class)]
+    maj_idx = np.flatnonzero(y == majority_class)
+    n_maj_keep = max(1, max_rows - len(keep_parts[0]))
+    if len(maj_idx) > n_maj_keep:
+        keep_parts.append(rng.choice(maj_idx, size=n_maj_keep, replace=False))
+    else:
+        keep_parts.append(maj_idx)
+
+    idx = np.sort(np.concatenate(keep_parts))
+    return X[idx], y[idx]
 
 
 def run_training(args, dataset, seed, data, out_dir):
 
-    run_id = f"{'random' if args.random else 'dqn'}_{dataset}_seed{seed}"
+    suffix = "_noxai" if args.no_xai else ""
+    run_id = f"{'random' if args.random else 'dqn'}{suffix}_{dataset}_seed{seed}"
+
+    X_tr, y_tr = _maybe_subsample_env_data(
+        data["X_train"], data["y_train"], args.max_train_rows, seed
+    )
+    X_va, y_va = _maybe_subsample_env_data(
+        data["X_val"], data["y_val"], args.max_train_rows, seed + 1
+    )
 
     env = FeatureAugmentationEnv(
-        data["X_train"], data["y_train"], data["X_val"], data["y_val"],
-        light_mode=args.light, use_xai=not args.no_xai
+        X_tr, y_tr, X_va, y_va,
+        light_mode=args.light,
+        use_xai=not args.no_xai,
+        rf_n_jobs=args.rf_n_jobs,
     )
 
     fl, al = make_learners(args, env, seed)
@@ -280,12 +335,21 @@ def greedy_evaluation(env, team, data, seed):
     def fit_and_test(X, y, mask):
 
         model = RandomForestClassifier(
-            n_estimators=env.n_estimators, random_state=seed, n_jobs=1
+            n_estimators=env.n_estimators, random_state=seed, n_jobs=env.rf_n_jobs
         ).fit(X[:, mask], y)
 
         return evaluate_model(model, data["X_test"][:, mask], data["y_test"])
 
-    agent_test = fit_and_test(best["X"], best["y"], best["mask"])
+    n_env_orig = len(env.X_train_original)
+    if n_env_orig < len(data["X_train"]):
+        X_syn = best["X"][n_env_orig:]
+        y_syn = best["y"][n_env_orig:]
+        X_final = np.vstack([data["X_train"], X_syn]) if len(X_syn) else data["X_train"]
+        y_final = np.concatenate([data["y_train"], y_syn]) if len(y_syn) else data["y_train"]
+    else:
+        X_final, y_final = best["X"], best["y"]
+
+    agent_test = fit_and_test(X_final, y_final, best["mask"])
 
     all_features = np.ones(env.n_features, dtype=bool)
 
@@ -395,24 +459,57 @@ def plot_diagnostics(feature_log, aug_log, path, title):
     plt.close(fig)
 
 
+def write_final_results(path, new_rows):
+
+    existing = []
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8-sig") as handle:
+            existing = list(csv.DictReader(handle))
+
+    by_id = {r["run_id"]: r for r in existing if "run_id" in r}
+    for r in new_rows:
+        by_id[r["run_id"]] = r
+
+    merged = sorted(
+        by_id.values(),
+        key=lambda r: (str(r.get("dataset", "")), int(r.get("seed", 0))),
+    )
+    write_csv(path, merged)
+
+
+def _run_worker(task):
+
+    args, dataset, seed, parallel = task
+    if parallel:
+        import torch
+        torch.set_num_threads(1)
+    data = load_dataset(dataset, seed=seed)
+    return run_training(args, dataset, seed, data, args.out)
+
+
 def main():
 
     args = parse_args()
 
     os.makedirs(args.out, exist_ok=True)
 
+    tasks = [(args, ds, s, args.workers > 1) for ds in args.datasets for s in args.seeds]
     results = []
+    final_csv = os.path.join(args.out, "final_results.csv")
 
-    for dataset in args.datasets:
-
-        for seed in args.seeds:
-
-            data = load_dataset(dataset, seed=seed)
-
-            results.append(run_training(args, dataset, seed, data, args.out))
-
-            write_csv(os.path.join(args.out, "final_results.csv"),
-                      [to_jsonable(r) for r in results])
+    if args.workers > 1:
+        with ProcessPoolExecutor(max_workers=args.workers) as pool:
+            futures = [pool.submit(_run_worker, t) for t in tasks]
+            for fut in as_completed(futures):
+                results.append(fut.result())
+                results.sort(key=lambda r: (r["dataset"], int(r["seed"])))
+                write_final_results(final_csv, [to_jsonable(r) for r in results])
+    else:
+        for dataset in args.datasets:
+            for seed in args.seeds:
+                data = load_dataset(dataset, seed=seed)
+                results.append(run_training(args, dataset, seed, data, args.out))
+                write_final_results(final_csv, [to_jsonable(r) for r in results])
 
     print(f"\nSaved results to {args.out}")
 
