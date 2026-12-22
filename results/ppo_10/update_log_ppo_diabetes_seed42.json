@@ -1,0 +1,276 @@
+{
+  "feature_agent": [
+    {
+      "policy_loss": -0.01740825050510466,
+      "value_loss": 0.01184196804339687,
+      "entropy": 2.194520433743795,
+      "approx_kl": 0.001569169790794452,
+      "clip_fraction": 0.0,
+      "update": 1,
+      "samples": 130
+    },
+    {
+      "policy_loss": -0.007442417888281246,
+      "value_loss": 0.003958503426595901,
+      "entropy": 2.1864765246709186,
+      "approx_kl": 0.0015797030966496095,
+      "clip_fraction": 0.0005208333333333333,
+      "update": 2,
+      "samples": 131
+    },
+    {
+      "policy_loss": -0.011540630249267754,
+      "value_loss": 0.0018881117556399354,
+      "entropy": 2.1711851676305134,
+      "approx_kl": 0.0024352375765374747,
+      "clip_fraction": 0.0,
+      "update": 3,
+      "samples": 134
+    },
+    {
+      "policy_loss": -0.011994222706804673,
+      "value_loss": 0.0014915765961632133,
+      "entropy": 2.14484539826711,
+      "approx_kl": 0.0032579082685212295,
+      "clip_fraction": 0.043229166666666666,
+      "update": 4,
+      "samples": 132
+    },
+    {
+      "policy_loss": -0.011016847665208237,
+      "value_loss": 0.0014506127869632717,
+      "entropy": 2.1428988138834635,
+      "approx_kl": 0.0023533276757613446,
+      "clip_fraction": 0.0125,
+      "update": 5,
+      "samples": 133
+    },
+    {
+      "policy_loss": -0.007135740481317043,
+      "value_loss": 0.001725364476442337,
+      "entropy": 2.1602683544158934,
+      "approx_kl": 0.0010314484592527152,
+      "clip_fraction": 0.0,
+      "update": 6,
+      "samples": 128
+    },
+    {
+      "policy_loss": -0.014691446954384447,
+      "value_loss": 0.002101929370352688,
+      "entropy": 2.1796182791392007,
+      "approx_kl": 0.004371561689367809,
+      "clip_fraction": 0.047604166964689894,
+      "update": 7,
+      "samples": 133
+    },
+    {
+      "policy_loss": -0.019252894539386035,
+      "value_loss": 0.0008482890527375276,
+      "entropy": 2.1843759059906005,
+      "approx_kl": 0.0028357369204362235,
+      "clip_fraction": 0.0203125,
+      "update": 8,
+      "samples": 130
+    },
+    {
+      "policy_loss": -0.009976269423592992,
+      "value_loss": 0.0017401105838265114,
+      "entropy": 2.173319435119629,
+      "approx_kl": 0.0024563652670622103,
+      "clip_fraction": 0.04513888955116272,
+      "update": 9,
+      "samples": 131
+    },
+    {
+      "policy_loss": -0.014657582664707054,
+      "value_loss": 0.0017722882142455394,
+      "entropy": 2.1632077217102053,
+      "approx_kl": 0.0020235880588491757,
+      "clip_fraction": 0.011458333333333333,
+      "update": 10,
+      "samples": 129
+    },
+    {
+      "policy_loss": -0.022740474777917068,
+      "value_loss": 0.0013947432501784836,
+      "entropy": 2.150779302914937,
+      "approx_kl": 0.005437317024916411,
+      "clip_fraction": 0.08645833333333333,
+      "update": 11,
+      "samples": 132
+    },
+    {
+      "policy_loss": -0.01339856619015336,
+      "value_loss": 0.0015206289361231029,
+      "entropy": 2.1356061816215517,
+      "approx_kl": 0.0012751336675137282,
+      "clip_fraction": 0.0109375,
+      "update": 12,
+      "samples": 128
+    },
+    {
+      "policy_loss": -0.028139366892476876,
+      "value_loss": 0.0010817797146349525,
+      "entropy": 2.094944874445597,
+      "approx_kl": 0.009477915707975626,
+      "clip_fraction": 0.19375,
+      "update": 13,
+      "samples": 130
+    },
+    {
+      "policy_loss": -0.017867962059487277,
+      "value_loss": 0.0021830488578416405,
+      "entropy": 2.072888954480489,
+      "approx_kl": 0.0034153398706015044,
+      "clip_fraction": 0.05773809601863225,
+      "update": 14,
+      "samples": 135
+    },
+    {
+      "policy_loss": -0.011114866573673983,
+      "value_loss": 0.0014878786911140195,
+      "entropy": 2.051613203684489,
+      "approx_kl": 0.0024108827424546083,
+      "clip_fraction": 0.0375,
+      "update": 15,
+      "samples": 129
+    }
+  ],
+  "augmentation_agent": [
+    {
+      "policy_loss": -0.0060255952800313635,
+      "value_loss": 0.019078969406352068,
+      "entropy": 2.430716387430827,
+      "approx_kl": 0.0005648100438217322,
+      "clip_fraction": 0.0,
+      "update": 1,
+      "samples": 130
+    },
+    {
+      "policy_loss": -0.0053819876086587705,
+      "value_loss": 0.0014628980109894958,
+      "entropy": 2.4249501903851827,
+      "approx_kl": 0.001312569996419673,
+      "clip_fraction": 0.0,
+      "update": 2,
+      "samples": 131
+    },
+    {
+      "policy_loss": -0.005229513189988211,
+      "value_loss": 0.0009698376612504944,
+      "entropy": 2.3818408727645872,
+      "approx_kl": 0.000553934669339166,
+      "clip_fraction": 0.0,
+      "update": 3,
+      "samples": 134
+    },
+    {
+      "policy_loss": -0.004832332767546177,
+      "value_loss": 0.0011118636932224036,
+      "entropy": 2.5522843917210896,
+      "approx_kl": 0.0006376840484639009,
+      "clip_fraction": 0.0,
+      "update": 4,
+      "samples": 132
+    },
+    {
+      "policy_loss": -0.013981834317867954,
+      "value_loss": 0.0009343249393471827,
+      "entropy": 2.53342490196228,
+      "approx_kl": 0.0019948459332226774,
+      "clip_fraction": 0.003125,
+      "update": 5,
+      "samples": 133
+    },
+    {
+      "policy_loss": -0.013993530662264674,
+      "value_loss": 0.000904276961227879,
+      "entropy": 2.388763904571533,
+      "approx_kl": 0.002489190362393856,
+      "clip_fraction": 0.01328125,
+      "update": 6,
+      "samples": 128
+    },
+    {
+      "policy_loss": -0.006052023510953101,
+      "value_loss": 0.001406900317912611,
+      "entropy": 2.442066216468811,
+      "approx_kl": 0.0009399723441068393,
+      "clip_fraction": 0.0,
+      "update": 7,
+      "samples": 133
+    },
+    {
+      "policy_loss": -0.02187053645029664,
+      "value_loss": 0.00041623481920396446,
+      "entropy": 2.3450607498486837,
+      "approx_kl": 0.002684997394680977,
+      "clip_fraction": 0.0067708333333333336,
+      "update": 8,
+      "samples": 130
+    },
+    {
+      "policy_loss": -0.010426281396454821,
+      "value_loss": 0.0009853960504187854,
+      "entropy": 2.496982224782308,
+      "approx_kl": 0.0029468065801969106,
+      "clip_fraction": 0.033159722884496055,
+      "update": 9,
+      "samples": 131
+    },
+    {
+      "policy_loss": -0.018984303794180354,
+      "value_loss": 0.0010395678440924408,
+      "entropy": 2.4720145304997763,
+      "approx_kl": 0.0016771278033653894,
+      "clip_fraction": 0.0,
+      "update": 10,
+      "samples": 129
+    },
+    {
+      "policy_loss": -0.003338120551779866,
+      "value_loss": 0.001258174335816875,
+      "entropy": 2.4916741450627646,
+      "approx_kl": 0.0010524146258831025,
+      "clip_fraction": 0.0,
+      "update": 11,
+      "samples": 132
+    },
+    {
+      "policy_loss": -0.00979303428903222,
+      "value_loss": 0.0010660219588316977,
+      "entropy": 2.4917988419532775,
+      "approx_kl": 0.0018838483840227128,
+      "clip_fraction": 0.0203125,
+      "update": 12,
+      "samples": 128
+    },
+    {
+      "policy_loss": -0.005251007806509733,
+      "value_loss": 0.0007868904451546162,
+      "entropy": 2.4227692524592084,
+      "approx_kl": 0.0027899922182162604,
+      "clip_fraction": 0.0171875,
+      "update": 13,
+      "samples": 130
+    },
+    {
+      "policy_loss": -0.02021538050030358,
+      "value_loss": 0.0012933416651018585,
+      "entropy": 1.9440718452135721,
+      "approx_kl": 0.004058669248540051,
+      "clip_fraction": 0.06927083482344945,
+      "update": 14,
+      "samples": 135
+    },
+    {
+      "policy_loss": -0.006439995494050285,
+      "value_loss": 0.00036494800571063024,
+      "entropy": 2.357871715227763,
+      "approx_kl": 0.0008222835759321849,
+      "clip_fraction": 0.0020833333333333333,
+      "update": 15,
+      "samples": 129
+    }
+  ]
+}
