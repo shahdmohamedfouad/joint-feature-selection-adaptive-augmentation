@@ -1,0 +1,17 @@
+dataset,comparison,mean_diff,seeds,wins,ties,losses
+diabetes,mappo - aug_only,0.004147660318546409,1,1,0,0
+diabetes,mappo - fs_only,0.016490679788020324,1,1,0,0
+diabetes,mappo - ppo,0.016490679788020324,1,1,0,0
+diabetes,mappo - single,0.016490679788020324,1,1,0,0
+diabetes,ppo - aug_only,-0.012343019469473915,1,0,0,1
+diabetes,ppo - fs_only,0.0,1,0,1,0
+diabetes,ppo - single,0.0,1,0,1,0
+wdbc,mappo - aug_only,-0.012696277449162796,1,0,0,1
+wdbc,mappo - fs_only,-0.012696277449162796,1,0,0,1
+wdbc,mappo - ppo,-0.012453816427805797,2,0,0,2
+wdbc,mappo - random,-0.012696277449162796,1,0,0,1
+wdbc,mappo - single,-0.012696277449162796,1,0,0,1
+wdbc,ppo - aug_only,0.0,1,0,1,0
+wdbc,ppo - fs_only,0.0,1,0,1,0
+wdbc,ppo - random,0.0,1,0,1,0
+wdbc,ppo - single,0.0,1,0,1,0
