@@ -18,7 +18,7 @@ from src.environment import state as S
 # Helpers
 # ---------------------------------------------------------------------------
 
-def make_env(light_mode=True):
+def make_env(light_mode=True, use_xai=True):
     """Breast Cancer environment: F = 30, C = 2, class budget [115, 0]."""
 
     X, y = load_breast_cancer(return_X_y=True)
@@ -28,7 +28,7 @@ def make_env(light_mode=True):
     )
 
     env = FeatureAugmentationEnv(
-        X_train, y_train, X_val, y_val, light_mode=light_mode
+        X_train, y_train, X_val, y_val, light_mode=light_mode, use_xai=use_xai
     )
 
     return env
@@ -255,7 +255,7 @@ def test_class_uncertainty_hand_computed():
 
 def test_augmentation_state_at_reset_and_after_a_step():
 
-    env = make_env()
+    env = make_env(use_xai=False)
 
     states, _ = env.reset(seed=42)
 
