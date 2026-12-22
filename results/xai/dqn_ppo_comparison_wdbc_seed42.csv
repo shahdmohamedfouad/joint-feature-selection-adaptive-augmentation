@@ -1,0 +1,17 @@
+trajectory,step,dqn_feature,ppo_feature,feature_agreement,dqn_augmentation,ppo_augmentation,augmentation_agreement
+dqn,1,19,17,False,21,16,False
+dqn,2,19,17,False,21,16,False
+dqn,3,19,17,False,16,16,True
+dqn,4,19,17,False,21,16,False
+dqn,5,19,17,False,14,16,False
+dqn,6,19,17,False,21,16,False
+dqn,7,20,17,False,21,16,False
+dqn,8,19,17,False,21,16,False
+dqn,9,27,17,False,21,16,False
+ppo,1,19,17,False,21,16,False
+ppo,2,19,17,False,21,16,False
+ppo,3,28,17,False,14,16,False
+ppo,4,24,17,False,14,16,False
+ppo,5,19,17,False,14,16,False
+ppo,6,24,17,False,14,16,False
+ppo,7,3,17,False,21,16,False

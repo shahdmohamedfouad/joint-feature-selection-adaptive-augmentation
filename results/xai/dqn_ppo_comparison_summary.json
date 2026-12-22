@@ -1,0 +1,21 @@
+{
+    "dataset": "wdbc",
+    "seed": 42,
+    "total_compared_states": 16,
+    "trajectories": {
+        "dqn": {
+            "states": 9,
+            "feature_agreement": 0,
+            "feature_agreement_rate": 0.0,
+            "augmentation_agreement": 1,
+            "augmentation_agreement_rate": 0.1111111111111111
+        },
+        "ppo": {
+            "states": 7,
+            "feature_agreement": 0,
+            "feature_agreement_rate": 0.0,
+            "augmentation_agreement": 0,
+            "augmentation_agreement_rate": 0.0
+        }
+    }
+}
